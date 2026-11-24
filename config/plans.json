@@ -1,0 +1,54 @@
+{
+  "_comment": "MOCK plan parameters. All values are ASSUMPTIONS for the assessment; the agent only reads them through duco/tools/insurer_api.py.",
+  "policy_year": {"start": "2026-04-01", "end": "2027-03-31"},
+  "plans": {
+    "A": {
+      "insurer": "Insurer1",
+      "plan_name": "Plan A - Corporate Group Health (Priya employer)",
+      "policy_no": "INS1-GRP-2026-884210",
+      "policyholder": "Priya",
+      "members": {
+        "Priya": {"member_id": "A-884210-01", "relationship": "self",   "coverage_start": "2021-04-01"},
+        "Aarav": {"member_id": "A-884210-02", "relationship": "spouse", "coverage_start": "2023-04-01"}
+      },
+      "sum_insured": 800000,
+      "family_deductible": 30000,
+      "insurer_coinsurance": 0.90,
+      "family_oop_max": 150000,
+      "allowed_ratio": 1.0,
+      "cob_method": "non_duplication",
+      "preauth": {
+        "surgical_cpts": ["29888", "29881"],
+        "min_working_days_notice": 3,
+        "pt_preauth_after_visits": 10,
+        "retro_auth_window_days": 30
+      },
+      "pt_visit_limit": 20,
+      "accumulators": {"deductible_met": 5000, "oop_met": 5000, "sum_insured_used": 0, "pt_visits_used": {"Priya": 0, "Aarav": 0}}
+    },
+    "B": {
+      "insurer": "Insurer2",
+      "plan_name": "Plan B - Corporate Group Health (Aarav employer)",
+      "policy_no": "INS2-GRP-2026-117733",
+      "policyholder": "Aarav",
+      "members": {
+        "Aarav": {"member_id": "B-117733-01", "relationship": "self",   "coverage_start": "2020-04-01"},
+        "Priya": {"member_id": "B-117733-02", "relationship": "spouse", "coverage_start": "2022-04-01"}
+      },
+      "sum_insured": 1000000,
+      "family_deductible": 25000,
+      "insurer_coinsurance": 0.80,
+      "family_oop_max": 100000,
+      "allowed_ratio": 1.0,
+      "cob_method": "standard",
+      "preauth": {
+        "surgical_cpts": ["29888", "29881"],
+        "min_working_days_notice": 3,
+        "pt_preauth_after_visits": 12,
+        "retro_auth_window_days": 15
+      },
+      "pt_visit_limit": 15,
+      "accumulators": {"deductible_met": 0, "oop_met": 0, "sum_insured_used": 0, "pt_visits_used": {"Priya": 0, "Aarav": 0}}
+    }
+  }
+}

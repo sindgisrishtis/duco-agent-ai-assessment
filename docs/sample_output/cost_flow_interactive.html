@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#0f172a;--mute:#64748b;--bg:#ffffff;--card:#f8fafc;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.head{display:flex;gap:12px;flex-wrap:wrap;padding:6px 4px 10px}
+.kpi{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.kpi small{display:block;color:var(--mute);font-size:12px}.kpi b{font-size:20px}.kpi.you b{color:#ea580c}
+svg{width:100%;height:auto;display:block}
+.link{fill-opacity:.45;transition:fill-opacity .15s;cursor:pointer}.link.dim{fill-opacity:.08}.link.hot{fill-opacity:.8}
+.node{cursor:pointer}.lbl{font-size:13px;fill:var(--ink)}.sub{font-size:12px;fill:var(--mute)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:4px 6px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:#0f172a;color:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;max-width:300px;opacity:0;transition:opacity .1s;z-index:9}
+.hint{color:var(--mute);font-size:12px;padding:2px 6px}
+</style></head><body>
+<div class="head" id="head"></div><div id="tip"></div><svg id="svg" viewBox="0 0 980 470" role="img" aria-label="Cost flow diagram"></svg>
+<div class="legend"><span><i style="background:#2563eb"></i>Primary insurer pays first</span><span><i style="background:#0d9488"></i>Secondary insurer pays the balance</span><span><i style="background:#f97316"></i>Your out-of-pocket share</span></div>
+<div class="hint">Hover a band for details &middot; click a box to follow its money</div>
+<script>
+const D={"left": [{"id": "bill_SX", "label": "Aarav - ACL surgery", "sub": "billed \u20b94,50,000", "value": 450000.0}, {"id": "bill_PT", "label": "Priya - physiotherapy", "sub": "billed \u20b930,000", "value": 30000.0}], "right": [{"id": "A", "label": "Insurer1", "sub": "\u20b933,500", "value": 33500.0, "you": false}, {"id": "B", "label": "Insurer2", "sub": "\u20b93,80,000", "value": 380000.0, "you": false}, {"id": "YOU", "label": "You pay (out-of-pocket)", "sub": "\u20b966,500", "value": 66500.0, "you": true}], "links": [{"src": "bill_SX", "tgt": "B", "value": 376000.0, "role": "primary", "tip": "Insurer2 pays \u20b93,76,000 of Aarav's ACL surgery bill as the primary insurer (84% of the bill)"}, {"src": "bill_SX", "tgt": "A", "value": 29000.0, "role": "secondary", "tip": "Insurer1 pays \u20b929,000 of Aarav's ACL surgery bill as the secondary insurer (6% of the bill)"}, {"src": "bill_SX", "tgt": "YOU", "value": 45000.0, "role": "you", "tip": "You pay \u20b945,000 for Aarav's ACL surgery (10% of the bill)"}, {"src": "bill_PT", "tgt": "A", "value": 4500.0, "role": "primary", "tip": "Insurer1 pays \u20b94,500 of Priya's physiotherapy bill as the primary insurer (15% of the bill)"}, {"src": "bill_PT", "tgt": "B", "value": 4000.0, "role": "secondary", "tip": "Insurer2 pays \u20b94,000 of Priya's physiotherapy bill as the secondary insurer (13% of the bill)"}, {"src": "bill_PT", "tgt": "YOU", "value": 21500.0, "role": "you", "tip": "You pay \u20b921,500 for Priya's physiotherapy (72% of the bill)"}], "colors": {"primary": "#2563eb", "secondary": "#0d9488", "you": "#f97316"}, "headline": {"billed": "\u20b94,80,000", "insurers": "\u20b94,13,500", "you": "\u20b966,500"}};const NS="http://www.w3.org/2000/svg";const svg=document.getElementById("svg"),tip=document.getElementById("tip");
+document.getElementById("head").innerHTML=`<div class="kpi"><small>Total bills</small><b>${D.headline.billed}</b></div><div class="kpi"><small>Insurers pay</small><b>${D.headline.insurers}</b></div><div class="kpi you"><small>You pay (estimate)</small><b>${D.headline.you}</b></div>`;
+const W=980,H=470,mt=20,mb=20,xL=250,xR=690,bw=16,usable=H-mt-mb;
+const total=D.left.reduce((s,n)=>s+n.value,0);const gap=26,scale=(usable-gap*(D.left.length-1))/total;
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
+let y=mt;const L={};D.left.forEach(n=>{const h=Math.max(n.value*scale,6);L[n.id]={...n,y0:y,h,off:y};y+=h+gap});
+const rgap=26,rscale=(usable-rgap*(D.right.length-1))/D.right.reduce((s,n)=>s+n.value,0);y=mt;const R={};
+D.right.forEach(n=>{const h=Math.max(n.value*rscale,6);R[n.id]={...n,y0:y,h,off:y};y+=h+rgap});
+const order=D.right.map(n=>n.id);const links=[...D.links].sort((a,b)=>(D.left.findIndex(n=>n.id==a.src)-D.left.findIndex(n=>n.id==b.src))||(order.indexOf(a.tgt)-order.indexOf(b.tgt)));
+const paths=[];
+links.forEach(l=>{const s=L[l.src],t=R[l.tgt];const hs=l.value*scale*(s.h/Math.max(s.value*scale,6)),ht=l.value*rscale*(t.h/Math.max(t.value*rscale,6));
+const y0=s.off,y1=t.off;s.off+=hs;t.off+=ht;const x0=xL+bw,x1=xR,xm=(x0+x1)/2;
+const d=`M${x0},${y0} C${xm},${y0} ${xm},${y1} ${x1},${y1} L${x1},${y1+ht} C${xm},${y1+ht} ${xm},${y0+hs} ${x0},${y0+hs} Z`;
+const p=el("path",{d,fill:D.colors[l.role],class:"link"});p.dataset.src=l.src;p.dataset.tgt=l.tgt;
+p.addEventListener("mousemove",e=>{tip.textContent=l.tip;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,window.innerWidth-310)+"px";tip.style.top=(e.clientY+14)+"px";hot(p)});
+p.addEventListener("mouseleave",()=>{tip.style.opacity=0;reset()});svg.appendChild(p);paths.push(p)});
+function hot(p){paths.forEach(q=>q.classList.toggle("dim",q!==p));p.classList.add("hot");p.classList.remove("dim")}
+function reset(){paths.forEach(q=>q.classList.remove("dim","hot"))}
+function follow(id){paths.forEach(q=>{const on=q.dataset.src==id||q.dataset.tgt==id;q.classList.toggle("dim",!on);q.classList.toggle("hot",on)})}
+function node(n,x,right){const g=el("g",{class:"node"});g.appendChild(el("rect",{x,y:n.y0,width:bw,height:n.h,rx:3,fill:n.you?"#ea580c":"#0f172a"}));
+const tx=right?x+bw+10:x-10,anchor=right?"start":"end",cy=n.y0+n.h/2;
+const a=el("text",{x:tx,y:cy-4,class:"lbl","text-anchor":anchor,"font-weight":"600"});a.textContent=n.label;
+const b=el("text",{x:tx,y:cy+14,class:"sub","text-anchor":anchor});b.textContent=n.sub;g.appendChild(a);g.appendChild(b);
+g.addEventListener("mouseenter",()=>follow(n.id));g.addEventListener("mouseleave",reset);g.addEventListener("click",()=>follow(n.id));svg.appendChild(g)}
+Object.values(L).forEach(n=>node(n,xL,false));Object.values(R).forEach(n=>node(n,xR,true));
+</script></body></html>

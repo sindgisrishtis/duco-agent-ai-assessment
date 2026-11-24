@@ -1,0 +1,971 @@
+[
+  {
+    "n": 1,
+    "t": 0.0,
+    "phase": "PLANNING",
+    "kind": "transition",
+    "skill": "state_machine",
+    "msg": "START -> PLANNING (build initial plan)"
+  },
+  {
+    "n": 2,
+    "t": 0.0,
+    "phase": "PLANNING",
+    "kind": "plan",
+    "skill": "planner",
+    "msg": "v1: initial plan - full workflow, request not yet understood",
+    "goals": [
+      "understand_request",
+      "ingest_documents",
+      "code_services",
+      "coordinate_benefits",
+      "check_authorizations",
+      "optimize_cost",
+      "deliver_results"
+    ],
+    "steps": [
+      {
+        "step": "read_query",
+        "goal": "understand_request",
+        "why": "understand what the patients are asking",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "extract_invoice",
+        "goal": "ingest_documents",
+        "why": "read the scanned PT invoice (unstructured image)",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "extract_estimate",
+        "goal": "ingest_documents",
+        "why": "read the surgeon's estimate (image)",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "extract_mri",
+        "goal": "ingest_documents",
+        "why": "read the MRI report (PDF) to corroborate the surgical codes",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "validate_documents",
+        "goal": "ingest_documents",
+        "why": "reflect: check arithmetic and cross-document consistency before trusting the numbers",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "infer_codes",
+        "goal": "code_services",
+        "why": "the invoice prints no codes - infer CPT/ICD-10 with confidence",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "build_claims",
+        "goal": "code_services",
+        "why": "turn documents into adjudicable claims (one line per PT visit)",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "fetch_plan_data",
+        "goal": "coordinate_benefits",
+        "why": "call each insurer's API for rules and accumulators",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "determine_cob_order",
+        "goal": "coordinate_benefits",
+        "why": "decide primary vs secondary payer for each patient",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "check_preauth",
+        "goal": "check_authorizations",
+        "why": "find which services need (retro-)authorization and deadlines",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "optimize",
+        "goal": "optimize_cost",
+        "why": "simulate every claim order, what-ifs and COB-clause sensitivity",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "audit",
+        "goal": "optimize_cost",
+        "why": "reflect: independently re-check the arithmetic",
+        "status": "pending",
+        "runs": 0
+      },
+      {
+        "step": "generate_outputs",
+        "goal": "deliver_results",
+        "why": "produce report, letters, cost-flow diagram and briefing",
+        "status": "pending",
+        "runs": 0
+      }
+    ]
+  },
+  {
+    "n": 3,
+    "t": 0.0,
+    "phase": "INTAKE",
+    "kind": "transition",
+    "skill": "state_machine",
+    "msg": "PLANNING -> INTAKE (next skill: read_query)"
+  },
+  {
+    "n": 4,
+    "t": 0.0,
+    "phase": "INTAKE",
+    "kind": "select",
+    "skill": "read_query",
+    "msg": "chose 'read_query' (score 115: priority 100, unblocks 3 step(s))"
+  },
+  {
+    "n": 5,
+    "t": 0.0,
+    "phase": "INTAKE",
+    "kind": "skill",
+    "skill": "read_query",
+    "msg": "running (needs - -> gives ['query'])"
+  },
+  {
+    "n": 6,
+    "t": 0.0,
+    "phase": "INTAKE",
+    "kind": "decision",
+    "skill": "read_query",
+    "msg": "intents detected: ['coordination_order', 'out_of_pocket', 'preauth_letters']; requester=Aarav"
+  },
+  {
+    "n": 7,
+    "t": 0.0,
+    "phase": "INTAKE",
+    "kind": "plan",
+    "skill": "planner",
+    "msg": "v2: pre-auth letters requested -> letters stay in plan; out-of-pocket estimate requested -> optimisation + audit are mandatory; coordination order requested -> COB determination is a primary goal",
+    "components": {
+      "letters": true,
+      "briefing": true,
+      "cost_flow": true
+    }
+  },
+  {
+    "n": 8,
+    "t": 0.0,
+    "phase": "INTAKE",
+    "kind": "state",
+    "skill": "read_query",
+    "msg": "shared state: +['query']"
+  },
+  {
+    "n": 9,
+    "t": 0.0,
+    "phase": "EXTRACTION",
+    "kind": "transition",
+    "skill": "state_machine",
+    "msg": "INTAKE -> EXTRACTION (next skill: extract_invoice)"
+  },
+  {
+    "n": 10,
+    "t": 0.0,
+    "phase": "EXTRACTION",
+    "kind": "select",
+    "skill": "extract_invoice",
+    "msg": "chose 'extract_invoice' (score 95: priority 90, unblocks 1 step(s)); also ready: extract_estimate=95, extract_mri=95"
+  },
+  {
+    "n": 11,
+    "t": 0.0,
+    "phase": "EXTRACTION",
+    "kind": "skill",
+    "skill": "extract_invoice",
+    "msg": "running (needs ['query'] -> gives ['invoice_raw'])"
+  },
+  {
+    "n": 12,
+    "t": 0.071,
+    "phase": "EXTRACTION",
+    "kind": "select",
+    "skill": "extract_invoice",
+    "msg": "OCR strategy 0 'grayscale_psm6': clean image (1342x1536, sharpness 9.3) -> plain grayscale OCR",
+    "quality": {
+      "width": 1342,
+      "height": 1536,
+      "min_side": 1342,
+      "contrast": 37.9,
+      "sharpness": 9.3
+    }
+  },
+  {
+    "n": 13,
+    "t": 3.703,
+    "phase": "EXTRACTION",
+    "kind": "tool",
+    "skill": "extract_invoice",
+    "msg": "OCR strategy 'grayscale_psm6' mean confidence 89.2; parsed 2 line items (attempt 1)"
+  },
+  {
+    "n": 14,
+    "t": 3.703,
+    "phase": "EXTRACTION",
+    "kind": "state",
+    "skill": "extract_invoice",
+    "msg": "shared state: +['invoice_raw']"
+  },
+  {
+    "n": 15,
+    "t": 3.703,
+    "phase": "EXTRACTION",
+    "kind": "select",
+    "skill": "extract_estimate",
+    "msg": "chose 'extract_estimate' (score 95: priority 90, unblocks 1 step(s)); also ready: extract_mri=95"
+  },
+  {
+    "n": 16,
+    "t": 3.703,
+    "phase": "EXTRACTION",
+    "kind": "skill",
+    "skill": "extract_estimate",
+    "msg": "running (needs ['query'] -> gives ['estimate_raw'])"
+  },
+  {
+    "n": 17,
+    "t": 3.726,
+    "phase": "EXTRACTION",
+    "kind": "select",
+    "skill": "extract_estimate",
+    "msg": "OCR strategy 1 'upscale2x_autocontrast_psm4': low resolution (1512x920) -> 2x upscale + autocontrast",
+    "quality": {
+      "width": 1512,
+      "height": 920,
+      "min_side": 920,
+      "contrast": 43.2,
+      "sharpness": 12.1
+    }
+  },
+  {
+    "n": 18,
+    "t": 8.534,
+    "phase": "EXTRACTION",
+    "kind": "tool",
+    "skill": "extract_estimate",
+    "msg": "OCR strategy 'upscale2x_autocontrast_psm4' mean confidence 90.8; parsed 2 line items (attempt 1)"
+  },
+  {
+    "n": 19,
+    "t": 8.534,
+    "phase": "EXTRACTION",
+    "kind": "state",
+    "skill": "extract_estimate",
+    "msg": "shared state: +['estimate_raw']"
+  },
+  {
+    "n": 20,
+    "t": 8.534,
+    "phase": "EXTRACTION",
+    "kind": "select",
+    "skill": "extract_mri",
+    "msg": "chose 'extract_mri' (score 95: priority 90, unblocks 1 step(s))"
+  },
+  {
+    "n": 21,
+    "t": 8.534,
+    "phase": "EXTRACTION",
+    "kind": "skill",
+    "skill": "extract_mri",
+    "msg": "running (needs ['query'] -> gives ['mri_raw'])"
+  },
+  {
+    "n": 22,
+    "t": 8.566,
+    "phase": "EXTRACTION",
+    "kind": "select",
+    "skill": "extract_mri",
+    "msg": "PDF reader 'pdf_text_layer' (text layer present)"
+  },
+  {
+    "n": 23,
+    "t": 8.566,
+    "phase": "EXTRACTION",
+    "kind": "tool",
+    "skill": "extract_mri",
+    "msg": "PDF read via pdf_text_layer; ACL=complete tear, meniscus=medial"
+  },
+  {
+    "n": 24,
+    "t": 8.566,
+    "phase": "EXTRACTION",
+    "kind": "state",
+    "skill": "extract_mri",
+    "msg": "shared state: +['mri_raw']"
+  },
+  {
+    "n": 25,
+    "t": 8.566,
+    "phase": "VALIDATION",
+    "kind": "transition",
+    "skill": "state_machine",
+    "msg": "EXTRACTION -> VALIDATION (next skill: validate_documents)"
+  },
+  {
+    "n": 26,
+    "t": 8.566,
+    "phase": "VALIDATION",
+    "kind": "select",
+    "skill": "validate_documents",
+    "msg": "chose 'validate_documents' (score 85: priority 80, unblocks 1 step(s))"
+  },
+  {
+    "n": 27,
+    "t": 8.566,
+    "phase": "VALIDATION",
+    "kind": "skill",
+    "skill": "validate_documents",
+    "msg": "running (needs ['estimate_raw', 'invoice_raw', 'mri_raw'] -> gives ['docs_validated'])"
+  },
+  {
+    "n": 28,
+    "t": 8.566,
+    "phase": "VALIDATION",
+    "kind": "reflect",
+    "skill": "validate_documents",
+    "msg": "cross-doc: [info] MRI findings (complete ACL tear, medial meniscus tear, right knee) corroborate CPT 29888 + 29881"
+  },
+  {
+    "n": 29,
+    "t": 8.566,
+    "phase": "VALIDATION",
+    "kind": "state",
+    "skill": "validate_documents",
+    "msg": "shared state: +['docs_validated', 'estimate', 'invoice', 'mri', 'review_items', 'validation']"
+  },
+  {
+    "n": 30,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "transition",
+    "skill": "state_machine",
+    "msg": "VALIDATION -> CODING (next skill: infer_codes)"
+  },
+  {
+    "n": 31,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "select",
+    "skill": "infer_codes",
+    "msg": "chose 'infer_codes' (score 75: priority 70, unblocks 1 step(s))"
+  },
+  {
+    "n": 32,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "skill",
+    "skill": "infer_codes",
+    "msg": "running (needs ['docs_validated'] -> gives ['coding'])"
+  },
+  {
+    "n": 33,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "decision",
+    "skill": "infer_codes",
+    "msg": "invoice line 'Physical Therapy Evaluation' -> CPT 97161 (confidence 0.92)"
+  },
+  {
+    "n": 34,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "decision",
+    "skill": "infer_codes",
+    "msg": "invoice line 'Therapeutic Exercise Session' -> CPT 97110 (confidence 0.92)"
+  },
+  {
+    "n": 35,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "decision",
+    "skill": "infer_codes",
+    "msg": "ICD-10 M54.50 Low back pain, unspecified (invoice margin note: 'chronic low back pain')"
+  },
+  {
+    "n": 36,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "decision",
+    "skill": "infer_codes",
+    "msg": "ICD-10 G89.29 Other chronic pain (invoice margin note: 'chronic')"
+  },
+  {
+    "n": 37,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "decision",
+    "skill": "infer_codes",
+    "msg": "ICD-10 S83.511A Sprain of anterior cruciate ligament of right knee, initial encounter (MRI: complete tear of ACL)"
+  },
+  {
+    "n": 38,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "decision",
+    "skill": "infer_codes",
+    "msg": "ICD-10 S83.241A Other tear of medial meniscus, current injury, right knee, initial encounter (MRI: medial meniscus tear (posterior horn))"
+  },
+  {
+    "n": 39,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "decision",
+    "skill": "infer_codes",
+    "msg": "ICD-10 M25.461 Effusion, right knee (MRI: joint effusion)"
+  },
+  {
+    "n": 40,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "reflect",
+    "skill": "infer_codes",
+    "msg": "medical-necessity check CPT 29888: supported by ['S83.511A']"
+  },
+  {
+    "n": 41,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "reflect",
+    "skill": "infer_codes",
+    "msg": "medical-necessity check CPT 29881: supported by ['S83.241A']"
+  },
+  {
+    "n": 42,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "reflect",
+    "skill": "infer_codes",
+    "msg": "medical-necessity check CPT 97161: supported by ['M54.50', 'G89.29']"
+  },
+  {
+    "n": 43,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "reflect",
+    "skill": "infer_codes",
+    "msg": "medical-necessity check CPT 97110: supported by ['M54.50', 'G89.29']"
+  },
+  {
+    "n": 44,
+    "t": 8.566,
+    "phase": "CODING",
+    "kind": "state",
+    "skill": "infer_codes",
+    "msg": "shared state: +['coding']"
+  },
+  {
+    "n": 45,
+    "t": 8.567,
+    "phase": "CODING",
+    "kind": "select",
+    "skill": "build_claims",
+    "msg": "chose 'build_claims' (score 65: priority 60, unblocks 1 step(s))"
+  },
+  {
+    "n": 46,
+    "t": 8.567,
+    "phase": "CODING",
+    "kind": "skill",
+    "skill": "build_claims",
+    "msg": "running (needs ['coding'] -> gives ['claims'])"
+  },
+  {
+    "n": 47,
+    "t": 8.567,
+    "phase": "CODING",
+    "kind": "decision",
+    "skill": "build_claims",
+    "msg": "PT claim: 12 visits, \u20b930,000; surgery claim: 2 procedures, \u20b94,50,000"
+  },
+  {
+    "n": 48,
+    "t": 8.567,
+    "phase": "CODING",
+    "kind": "state",
+    "skill": "build_claims",
+    "msg": "shared state: +['claims']"
+  },
+  {
+    "n": 49,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "transition",
+    "skill": "state_machine",
+    "msg": "CODING -> PLAN_DATA (next skill: fetch_plan_data)"
+  },
+  {
+    "n": 50,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "select",
+    "skill": "fetch_plan_data",
+    "msg": "chose 'fetch_plan_data' (score 55: priority 50, unblocks 1 step(s))"
+  },
+  {
+    "n": 51,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "skill",
+    "skill": "fetch_plan_data",
+    "msg": "running (needs ['claims'] -> gives ['plans'])"
+  },
+  {
+    "n": 52,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "tool",
+    "skill": "fetch_plan_data",
+    "msg": "Insurer1.get_policy() -> ok"
+  },
+  {
+    "n": 53,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "tool",
+    "skill": "fetch_plan_data",
+    "msg": "Insurer1.get_benefit_rules() -> ok"
+  },
+  {
+    "n": 54,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "error",
+    "skill": "fetch_plan_data",
+    "msg": "Insurer1 get_accumulators: 504 gateway timeout (simulated)"
+  },
+  {
+    "n": 55,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "replan",
+    "skill": "fetch_plan_data",
+    "msg": "retrying get_accumulators (2/3) after simulated backoff 0.2s"
+  },
+  {
+    "n": 56,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "tool",
+    "skill": "fetch_plan_data",
+    "msg": "Insurer1.get_accumulators() -> ok (attempt 2)"
+  },
+  {
+    "n": 57,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "tool",
+    "skill": "fetch_plan_data",
+    "msg": "Insurer1.get_cob_clause() -> ok"
+  },
+  {
+    "n": 58,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "tool",
+    "skill": "fetch_plan_data",
+    "msg": "Insurer2.get_policy() -> ok"
+  },
+  {
+    "n": 59,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "tool",
+    "skill": "fetch_plan_data",
+    "msg": "Insurer2.get_benefit_rules() -> ok"
+  },
+  {
+    "n": 60,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "error",
+    "skill": "fetch_plan_data",
+    "msg": "Insurer2 get_accumulators: 504 gateway timeout (simulated)"
+  },
+  {
+    "n": 61,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "replan",
+    "skill": "fetch_plan_data",
+    "msg": "retrying get_accumulators (2/3) after simulated backoff 0.2s"
+  },
+  {
+    "n": 62,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "tool",
+    "skill": "fetch_plan_data",
+    "msg": "Insurer2.get_accumulators() -> ok (attempt 2)"
+  },
+  {
+    "n": 63,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "tool",
+    "skill": "fetch_plan_data",
+    "msg": "Insurer2.get_cob_clause() -> ok"
+  },
+  {
+    "n": 64,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "decision",
+    "skill": "fetch_plan_data",
+    "msg": "Plan A (Insurer1): deductible \u20b930,000 (met \u20b95,000), insurer pays 90%, OOP max \u20b91,50,000, COB clause 'non_duplication'"
+  },
+  {
+    "n": 65,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "decision",
+    "skill": "fetch_plan_data",
+    "msg": "Plan B (Insurer2): deductible \u20b925,000 (met \u20b90), insurer pays 80%, OOP max \u20b91,00,000, COB clause 'standard'"
+  },
+  {
+    "n": 66,
+    "t": 8.567,
+    "phase": "PLAN_DATA",
+    "kind": "state",
+    "skill": "fetch_plan_data",
+    "msg": "shared state: +['plans']"
+  },
+  {
+    "n": 67,
+    "t": 8.567,
+    "phase": "COB",
+    "kind": "transition",
+    "skill": "state_machine",
+    "msg": "PLAN_DATA -> COB (next skill: determine_cob_order)"
+  },
+  {
+    "n": 68,
+    "t": 8.567,
+    "phase": "COB",
+    "kind": "select",
+    "skill": "determine_cob_order",
+    "msg": "chose 'determine_cob_order' (score 45: priority 40, unblocks 1 step(s))"
+  },
+  {
+    "n": 69,
+    "t": 8.567,
+    "phase": "COB",
+    "kind": "skill",
+    "skill": "determine_cob_order",
+    "msg": "running (needs ['plans'] -> gives ['roles'])"
+  },
+  {
+    "n": 70,
+    "t": 8.567,
+    "phase": "COB",
+    "kind": "tool",
+    "skill": "determine_cob_order",
+    "msg": "Insurer1.get_eligibility(Priya, 2026-10-06) -> ok"
+  },
+  {
+    "n": 71,
+    "t": 8.567,
+    "phase": "COB",
+    "kind": "tool",
+    "skill": "determine_cob_order",
+    "msg": "Insurer2.get_eligibility(Priya, 2026-10-06) -> ok"
+  },
+  {
+    "n": 72,
+    "t": 8.567,
+    "phase": "COB",
+    "kind": "decision",
+    "skill": "determine_cob_order",
+    "msg": "PT (Priya): Plan A primary, Plan B secondary - Priya is the policyholder on Plan A and only a dependent on Plan B, so Plan A pays first."
+  },
+  {
+    "n": 73,
+    "t": 8.567,
+    "phase": "COB",
+    "kind": "tool",
+    "skill": "determine_cob_order",
+    "msg": "Insurer1.get_eligibility(Aarav, 2026-12-15) -> ok"
+  },
+  {
+    "n": 74,
+    "t": 8.567,
+    "phase": "COB",
+    "kind": "tool",
+    "skill": "determine_cob_order",
+    "msg": "Insurer2.get_eligibility(Aarav, 2026-12-15) -> ok"
+  },
+  {
+    "n": 75,
+    "t": 8.567,
+    "phase": "COB",
+    "kind": "decision",
+    "skill": "determine_cob_order",
+    "msg": "SX (Aarav): Plan B primary, Plan A secondary - Aarav is the policyholder on Plan B and only a dependent on Plan A, so Plan B pays first."
+  },
+  {
+    "n": 76,
+    "t": 8.567,
+    "phase": "COB",
+    "kind": "state",
+    "skill": "determine_cob_order",
+    "msg": "shared state: +['eligibility', 'roles']"
+  },
+  {
+    "n": 77,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "transition",
+    "skill": "state_machine",
+    "msg": "COB -> AUTHORIZATION (next skill: check_preauth)"
+  },
+  {
+    "n": 78,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "select",
+    "skill": "check_preauth",
+    "msg": "chose 'check_preauth' (score 35: priority 30, unblocks 1 step(s))"
+  },
+  {
+    "n": 79,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "skill",
+    "skill": "check_preauth",
+    "msg": "running (needs ['roles'] -> gives ['preauth'])"
+  },
+  {
+    "n": 80,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "tool",
+    "skill": "check_preauth",
+    "msg": "Insurer1.check_preauth x13 line(s) for PT -> 2 need authorization"
+  },
+  {
+    "n": 81,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "decision",
+    "skill": "check_preauth",
+    "msg": "Plan A / PT: authorization required for [11, 12]"
+  },
+  {
+    "n": 82,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "tool",
+    "skill": "check_preauth",
+    "msg": "Insurer2.check_preauth x13 line(s) for PT -> 0 need authorization"
+  },
+  {
+    "n": 83,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "tool",
+    "skill": "check_preauth",
+    "msg": "Insurer1.check_preauth x2 line(s) for SX -> 2 need authorization"
+  },
+  {
+    "n": 84,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "decision",
+    "skill": "check_preauth",
+    "msg": "Plan A / SX: authorization required for ['29888', '29881']"
+  },
+  {
+    "n": 85,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "tool",
+    "skill": "check_preauth",
+    "msg": "Insurer2.check_preauth x2 line(s) for SX -> 2 need authorization"
+  },
+  {
+    "n": 86,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "decision",
+    "skill": "check_preauth",
+    "msg": "Plan B / SX: authorization required for ['29888', '29881']"
+  },
+  {
+    "n": 87,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "reflect",
+    "skill": "check_preauth",
+    "msg": "Plan A: PT visits [11, 12] exceed the no-auth limit; request retro-authorization by 2026-12-10."
+  },
+  {
+    "n": 88,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "reflect",
+    "skill": "check_preauth",
+    "msg": "Plan A: submit pre-auth now - needs >= 3 working days; 16 available before 2026-12-15."
+  },
+  {
+    "n": 89,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "reflect",
+    "skill": "check_preauth",
+    "msg": "Plan B: submit pre-auth now - needs >= 3 working days; 16 available before 2026-12-15."
+  },
+  {
+    "n": 90,
+    "t": 8.567,
+    "phase": "AUTHORIZATION",
+    "kind": "state",
+    "skill": "check_preauth",
+    "msg": "shared state: +['auth_required', 'preauth']"
+  },
+  {
+    "n": 91,
+    "t": 8.567,
+    "phase": "OPTIMIZATION",
+    "kind": "transition",
+    "skill": "state_machine",
+    "msg": "AUTHORIZATION -> OPTIMIZATION (next skill: optimize)"
+  },
+  {
+    "n": 92,
+    "t": 8.567,
+    "phase": "OPTIMIZATION",
+    "kind": "select",
+    "skill": "optimize",
+    "msg": "chose 'optimize' (score 25: priority 20, unblocks 1 step(s))"
+  },
+  {
+    "n": 93,
+    "t": 8.567,
+    "phase": "OPTIMIZATION",
+    "kind": "skill",
+    "skill": "optimize",
+    "msg": "running (needs ['preauth'] -> gives ['optimization'])"
+  },
+  {
+    "n": 94,
+    "t": 8.567,
+    "phase": "OPTIMIZATION",
+    "kind": "tool",
+    "skill": "optimize",
+    "msg": "order ['PT', 'SX']: total out-of-pocket \u20b966,500"
+  },
+  {
+    "n": 95,
+    "t": 8.567,
+    "phase": "OPTIMIZATION",
+    "kind": "tool",
+    "skill": "optimize",
+    "msg": "order ['SX', 'PT']: total out-of-pocket \u20b967,500"
+  },
+  {
+    "n": 96,
+    "t": 8.567,
+    "phase": "OPTIMIZATION",
+    "kind": "decision",
+    "skill": "optimize",
+    "msg": "best processing order ['PT', 'SX'] -> out-of-pocket \u20b966,500"
+  },
+  {
+    "n": 97,
+    "t": 8.568,
+    "phase": "OPTIMIZATION",
+    "kind": "state",
+    "skill": "optimize",
+    "msg": "shared state: +['optimization', 'role_pairs']"
+  },
+  {
+    "n": 98,
+    "t": 8.568,
+    "phase": "AUDIT",
+    "kind": "transition",
+    "skill": "state_machine",
+    "msg": "OPTIMIZATION -> AUDIT (next skill: audit)"
+  },
+  {
+    "n": 99,
+    "t": 8.568,
+    "phase": "AUDIT",
+    "kind": "select",
+    "skill": "audit",
+    "msg": "chose 'audit' (score 15: priority 10, unblocks 1 step(s))"
+  },
+  {
+    "n": 100,
+    "t": 8.568,
+    "phase": "AUDIT",
+    "kind": "skill",
+    "skill": "audit",
+    "msg": "running (needs ['optimization'] -> gives ['audit'])"
+  },
+  {
+    "n": 101,
+    "t": 8.568,
+    "phase": "AUDIT",
+    "kind": "reflect",
+    "skill": "audit",
+    "msg": "18/18 audit checks passed"
+  },
+  {
+    "n": 102,
+    "t": 8.568,
+    "phase": "AUDIT",
+    "kind": "state",
+    "skill": "audit",
+    "msg": "shared state: +['audit']"
+  },
+  {
+    "n": 103,
+    "t": 8.568,
+    "phase": "REPORTING",
+    "kind": "transition",
+    "skill": "state_machine",
+    "msg": "AUDIT -> REPORTING (next skill: generate_outputs)"
+  },
+  {
+    "n": 104,
+    "t": 8.568,
+    "phase": "REPORTING",
+    "kind": "select",
+    "skill": "generate_outputs",
+    "msg": "chose 'generate_outputs' (score 0: priority 0, unblocks 0 step(s))"
+  },
+  {
+    "n": 105,
+    "t": 8.568,
+    "phase": "REPORTING",
+    "kind": "skill",
+    "skill": "generate_outputs",
+    "msg": "running (needs ['audit'] -> gives ['outputs'])"
+  },
+  {
+    "n": 106,
+    "t": 9.301,
+    "phase": "REPORTING",
+    "kind": "tool",
+    "skill": "generate_outputs",
+    "msg": "cost-flow diagram, 3 letters, audio briefing script written"
+  }
+]

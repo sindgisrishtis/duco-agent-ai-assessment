@@ -1,0 +1,113 @@
+{
+  "generated_for_date": "2026-11-23",
+  "order_of_benefits": {
+    "PT": {
+      "primary": "Insurer1",
+      "secondary": "Insurer2",
+      "rule": "1. Own-employer plan (policyholder) is primary over dependent coverage"
+    },
+    "SX": {
+      "primary": "Insurer2",
+      "secondary": "Insurer1",
+      "rule": "1. Own-employer plan (policyholder) is primary over dependent coverage"
+    }
+  },
+  "processing_order": [
+    "PT",
+    "SX"
+  ],
+  "claims": {
+    "PT": {
+      "patient": "Priya",
+      "billed": "30000.00",
+      "primary": {
+        "plan": "A",
+        "paid": "4500.00",
+        "deductible_applied": "25000.00",
+        "coinsurance_patient": "500.00",
+        "oop_cap_relief": "0.00"
+      },
+      "secondary": {
+        "plan": "B",
+        "paid": "4000.00",
+        "cob_method": "standard",
+        "normal_benefit": "4000.00",
+        "balance_faced": "25500.00"
+      },
+      "patient_out_of_pocket": "21500.00"
+    },
+    "SX": {
+      "patient": "Aarav",
+      "billed": "450000.00",
+      "primary": {
+        "plan": "B",
+        "paid": "376000.00",
+        "deductible_applied": "0.00",
+        "coinsurance_patient": "90000.00",
+        "oop_cap_relief": "16000.00"
+      },
+      "secondary": {
+        "plan": "A",
+        "paid": "29000.00",
+        "cob_method": "non_duplication",
+        "normal_benefit": "405000.00",
+        "balance_faced": "74000.00"
+      },
+      "patient_out_of_pocket": "45000.00"
+    }
+  },
+  "totals": {
+    "billed": "480000.00",
+    "insurers_pay": "413500.00",
+    "out_of_pocket": "66500.00"
+  },
+  "what_if": {
+    "order": {
+      "PT -> SX": "66500.00",
+      "SX -> PT": "67500.00"
+    },
+    "cob_clause": {
+      "traditional": "0.00",
+      "standard": "21500.00",
+      "non_duplication": "70500.00"
+    },
+    "no_surgery_preauth": "471500.00",
+    "no_pt_retro_auth": "70550.00"
+  },
+  "alerts": [
+    {
+      "plan": "A",
+      "claim": "PT",
+      "type": "retro-auth",
+      "visits": [
+        11,
+        12
+      ],
+      "deadline": "2026-12-10",
+      "days_left": 17,
+      "text": "Plan A: PT visits [11, 12] exceed the no-auth limit; request retro-authorization by 2026-12-10."
+    },
+    {
+      "plan": "A",
+      "claim": "SX",
+      "type": "pre-auth",
+      "text": "Plan A: submit pre-auth now - needs >= 3 working days; 16 available before 2026-12-15.",
+      "lead_time_ok": true
+    },
+    {
+      "plan": "B",
+      "claim": "SX",
+      "type": "pre-auth",
+      "text": "Plan B: submit pre-auth now - needs >= 3 working days; 16 available before 2026-12-15.",
+      "lead_time_ok": true
+    }
+  ],
+  "flags": {
+    "coding": [
+      "29881 is billed together with 29888 on the same knee: payers commonly apply bundling/multiple-procedure edits to arthroscopic knee codes. Ask the surgeon's billing office whether a distinct-procedure modifier (e.g. -59/XS) is required and whether Insurer1/Insurer2 reduce the second procedure. (Not verified against current edits; mock payers here apply no reduction.)",
+      "PT evaluation complexity not stated: 97161 (low complexity) assumed."
+    ],
+    "agent": {}
+  },
+  "audit_ok": true
+}

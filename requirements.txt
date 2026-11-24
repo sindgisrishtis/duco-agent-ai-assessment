@@ -1,0 +1,10 @@
+# Core (offline-capable)
+pillow>=10.0
+pytesseract>=0.3.10      # needs the tesseract binary (apt install tesseract-ocr)
+pdfplumber>=0.10
+pandas>=2.0
+streamlit>=1.37,<2
+reportlab>=4.0
+matplotlib>=3.8
+# Optional text-to-speech for the audio briefing (first available engine is used):
+#   gTTS (needs internet) | pyttsx3 | espeak-ng binary
