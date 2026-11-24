@@ -11,7 +11,6 @@ from __future__ import annotations
 import copy
 import io
 import tempfile
-from tkinter.font import names
 import zipfile
 from datetime import date
 from decimal import Decimal
@@ -23,8 +22,6 @@ from .mock_data import generate_all
 from .outputs import sankey_html
 from .tools.coding import CPT_DB
 from .tools.insurer_api import load_config
-from duco import outputs
-from duco import outputs
 
 ROOT = Path(__file__).resolve().parent.parent
 CANON = {"invoice": "priya_pt_invoice.png", "estimate": "surgeon_estimate.jpg", "mri": "aarav_mri_report.pdf", "query": "user_query.txt"}
@@ -241,18 +238,23 @@ class AnalysisSession:
     def letters(self) -> dict[str, Path]:
         names = {"letter_primary": "Pre-authorization - primary insurer (surgery)", "letter_secondary": "Pre-authorization / COB notice - secondary insurer (surgery)",
                  "letter_pt_retro": "Retro-authorization - physiotherapy visits"}
-        outputs = self.facts.get("outputs", {})
-        return {
-            names[k]: Path(v)
-            for k, v in outputs.items()
-            if k in names
-        }
+        return {names[k]: Path(v) for k, v in self.facts["outputs"].items() if k in names}
+
     def letters_zip(self) -> bytes:
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
             for p in self.letters().values():
                 z.write(p, p.name)
         return buf.getvalue()
+
+    def audio_info(self) -> dict:
+        a = dict(self.facts.get("audio", {}))
+        a["script"] = Path(self.facts["outputs"]["briefing_script"]).read_text(encoding="utf-8")
+        return a
+
+    def speak_html(self) -> str:
+        from .outputs import speak_html
+        return speak_html.render(self.audio_info()["script"])
 
     def sankey_html(self) -> str:
         return sankey_html.render_html(sankey_html.sankey_data(self.facts))
@@ -286,6 +288,18 @@ class AnalysisSession:
             w.append("Internal audit failed even after fallback - results need human review.")
         w += list(self.facts.get("coding", {}).get("flags", []))
         return w
+
+
+def eval_summary(path: Path | None = None) -> dict | None:
+    """Latest evaluation results (docs/eval/eval_results.json) for the dashboard, or None if the evaluation has not been run."""
+    import json
+    p = Path(path) if path else ROOT / "docs" / "eval" / "eval_results.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    rows = [{"Case": r["id"], "What it tests": r["title"], "Result": "pass" if r["passed"] else "FAIL",
+             **{c.title(): f"{v['passed']}/{v['total']}" for c, v in r["categories"].items()}} for r in d["results"]]
+    return {"summary": d["summary"], "mode": d["mode"], "rows": rows}
 
 
 # --------------------------------------------------------------------------- UI edits -> agent edits

@@ -12,7 +12,8 @@ works out **who pays first**, computes the **out-of-pocket cost in INR**, and pr
 pip install -r requirements.txt        # + apt install tesseract-ocr
 streamlit run app.py                   # dashboard  ->  http://localhost:8501
 python main.py                         # CLI: generates data/ if missing, writes output/
-python -m unittest discover -s tests -t .   # 47 tests
+python -m unittest discover -s tests -t .   # unit + integration tests
+python -m eval.run_eval                # evaluation set (17 cases) -> docs/eval/eval_report.md
 ```
 
 ## 1. What the agent produces (`output/`)
@@ -24,7 +25,7 @@ python -m unittest discover -s tests -t .   # 47 tests
 | `letter_1_…primary_insurer_surgery.pdf` | Pre-auth request to the **primary** insurer (Insurer2) for CPT 29888 + 29881 |
 | `letter_2_…secondary_insurer_surgery.pdf` | Pre-auth / COB intimation to the **secondary** insurer (Insurer1) |
 | `letter_3_retro_auth_pt_visits.pdf` | Retro-authorisation request for PT visits 11–12 (Insurer1 needs auth after visit 10) |
-| `patient_briefing_script.txt` (+ `.mp3/.wav` if a TTS engine exists) | ~2-minute plain-language briefing, rupees read as words ("four lakh eighty thousand") |
+| `patient_briefing_script.txt` + `patient_briefing.wav` | ~2-minute plain-language briefing, rupees read as words ("four lakh eighty thousand"); audio is produced offline and validated (see §4c) |
 | `agent_trace.md` / `.json` | Every tool call, reflection, retry and re-plan the agent performed |
 
 Letters contain **only facts found in the documents/APIs**. Things the documents do not contain (surgeon's exam findings, conservative
@@ -104,6 +105,26 @@ All arithmetic uses `Decimal` (paise precision), Indian digit grouping in output
 Verification status: logic is covered by the test-suite (service layer end-to-end, human edit → re-plan, degraded mode) and `tests/test_app_smoke.py`, which executes `app.py` against a recording fake `streamlit`
 (upload → review → results, all tabs). The interactive Sankey was rendered and exercised in headless Chromium. Real Streamlit rendering must be checked by running `streamlit run app.py`.
 
+## 4c. Audio briefing (offline, validated)
+
+`duco/outputs/tts.py` tries engines in order and keeps the first one whose output validates (≥ 5 s, not silent):
+`say` (macOS built-in, prefers an Indian-English voice such as *Rishi*) → `espeak-ng` (`en-in`) → `flite` → `ffmpeg` with libflite → `pyttsx3` → `gTTS`.
+**gTTS is opt-in only** (`DUCO_ALLOW_NETWORK_TTS=1`) because it would send the health summary to a web service. `DUCO_TTS=off|say|espeak|…` forces a choice.
+Every attempt (and why it was skipped) is written to the agent trace. The dashboard plays the file with `st.audio` and *always* offers a **read-aloud player in the browser** (Web Speech API, sentence highlighting,
+voice + speed controls, no network) as a fallback. Verified here with the `ffmpeg-flite` engine (115 s WAV, non-silent); the macOS `say` path is implemented but could not be run in the Linux sandbox - please try it on your Mac.
+
+## 4d. Evaluation set (`eval/`)
+
+`python -m eval.run_eval [--only id,id] [--allow-fallback] [--out docs/eval]` generates documents from **specs with known ground truth**, runs the full agent, and scores six categories:
+extraction (field-level, incl. inferred CPT/ICD-10), COB roles + processing order, **payments to the paisa**, authorization requirements, deliverables, resilience.
+
+* 12 document cases (baseline, 8 / 22 PT visits, left knee + lateral meniscus, ACL-only, traditional / non-duplication COB, high deductible + low OOP cap, sum-insured exhausted, low co-insurance,
+  noisy low-resolution scans, persistent insurer outage) + 5 pure order-of-benefits cases (spouse, both-employed, child birthday rule, same birthday, unknown birthday).
+* Expected values come from `eval/oracle.py` - an independent exact-fraction re-implementation fed only with the *specification* - plus **hand-calculated goldens** (₹66,500 baseline; ₹67,500 where surgery-first beats the chronological order; ₹0 for traditional COB).
+* Real OCR only by default: simulated sidecar transcripts are *not* shipped, so a misread fails the case (`--allow-fallback` lifts that). A mutation test (`tests/test_eval.py`) proves the evaluation fails when the engine is deliberately broken.
+* Latest committed result: `docs/eval/eval_report.md` (17/17 cases, 479/479 checks on this Linux/Tesseract setup). All data are synthetic and plan values are mock assumptions: this measures internal correctness and robustness, not real-world accuracy.
+* Writing the cases found and fixed two real gaps: lateral meniscus tears were not coded (S83.25x), and the birthday rule for children was only a placeholder.
+
 ## 5. Mock data & assumptions (please read)
 
 * `data/` holds the four mock inputs (regenerate with `python -m duco.mock_data`).
@@ -132,5 +153,6 @@ duco/validate.py         document & cross-document validation
 duco/tools/              extraction (OCR/PDF/text), coding (CPT/ICD), mock insurer API
 duco/outputs/            sankey (PNG/SVG + interactive HTML), letters (PDF), briefing (script + TTS), report
 config/plans.json        mock plan parameters
-tests/                   COB maths, extraction, validation, end-to-end + replanning tests
+eval/                    evaluation set: oracle, cases, harness
+tests/                   COB maths, extraction, validation, TTS, eval, end-to-end + replanning tests
 ```

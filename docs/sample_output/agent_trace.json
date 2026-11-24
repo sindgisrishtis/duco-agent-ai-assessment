@@ -172,7 +172,7 @@
   },
   {
     "n": 9,
-    "t": 0.0,
+    "t": 0.001,
     "phase": "EXTRACTION",
     "kind": "transition",
     "skill": "state_machine",
@@ -180,7 +180,7 @@
   },
   {
     "n": 10,
-    "t": 0.0,
+    "t": 0.001,
     "phase": "EXTRACTION",
     "kind": "select",
     "skill": "extract_invoice",
@@ -188,7 +188,7 @@
   },
   {
     "n": 11,
-    "t": 0.0,
+    "t": 0.001,
     "phase": "EXTRACTION",
     "kind": "skill",
     "skill": "extract_invoice",
@@ -196,7 +196,7 @@
   },
   {
     "n": 12,
-    "t": 0.071,
+    "t": 0.062,
     "phase": "EXTRACTION",
     "kind": "select",
     "skill": "extract_invoice",
@@ -211,7 +211,7 @@
   },
   {
     "n": 13,
-    "t": 3.703,
+    "t": 3.326,
     "phase": "EXTRACTION",
     "kind": "tool",
     "skill": "extract_invoice",
@@ -219,7 +219,7 @@
   },
   {
     "n": 14,
-    "t": 3.703,
+    "t": 3.326,
     "phase": "EXTRACTION",
     "kind": "state",
     "skill": "extract_invoice",
@@ -227,7 +227,7 @@
   },
   {
     "n": 15,
-    "t": 3.703,
+    "t": 3.326,
     "phase": "EXTRACTION",
     "kind": "select",
     "skill": "extract_estimate",
@@ -235,7 +235,7 @@
   },
   {
     "n": 16,
-    "t": 3.703,
+    "t": 3.326,
     "phase": "EXTRACTION",
     "kind": "skill",
     "skill": "extract_estimate",
@@ -243,7 +243,7 @@
   },
   {
     "n": 17,
-    "t": 3.726,
+    "t": 3.348,
     "phase": "EXTRACTION",
     "kind": "select",
     "skill": "extract_estimate",
@@ -258,7 +258,7 @@
   },
   {
     "n": 18,
-    "t": 8.534,
+    "t": 8.253,
     "phase": "EXTRACTION",
     "kind": "tool",
     "skill": "extract_estimate",
@@ -266,7 +266,7 @@
   },
   {
     "n": 19,
-    "t": 8.534,
+    "t": 8.253,
     "phase": "EXTRACTION",
     "kind": "state",
     "skill": "extract_estimate",
@@ -274,7 +274,7 @@
   },
   {
     "n": 20,
-    "t": 8.534,
+    "t": 8.253,
     "phase": "EXTRACTION",
     "kind": "select",
     "skill": "extract_mri",
@@ -282,7 +282,7 @@
   },
   {
     "n": 21,
-    "t": 8.534,
+    "t": 8.253,
     "phase": "EXTRACTION",
     "kind": "skill",
     "skill": "extract_mri",
@@ -290,7 +290,7 @@
   },
   {
     "n": 22,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "EXTRACTION",
     "kind": "select",
     "skill": "extract_mri",
@@ -298,7 +298,7 @@
   },
   {
     "n": 23,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "EXTRACTION",
     "kind": "tool",
     "skill": "extract_mri",
@@ -306,7 +306,7 @@
   },
   {
     "n": 24,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "EXTRACTION",
     "kind": "state",
     "skill": "extract_mri",
@@ -314,7 +314,7 @@
   },
   {
     "n": 25,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "VALIDATION",
     "kind": "transition",
     "skill": "state_machine",
@@ -322,7 +322,7 @@
   },
   {
     "n": 26,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "VALIDATION",
     "kind": "select",
     "skill": "validate_documents",
@@ -330,7 +330,7 @@
   },
   {
     "n": 27,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "VALIDATION",
     "kind": "skill",
     "skill": "validate_documents",
@@ -338,7 +338,7 @@
   },
   {
     "n": 28,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "VALIDATION",
     "kind": "reflect",
     "skill": "validate_documents",
@@ -346,7 +346,7 @@
   },
   {
     "n": 29,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "VALIDATION",
     "kind": "state",
     "skill": "validate_documents",
@@ -354,7 +354,7 @@
   },
   {
     "n": 30,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "transition",
     "skill": "state_machine",
@@ -362,7 +362,7 @@
   },
   {
     "n": 31,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "select",
     "skill": "infer_codes",
@@ -370,7 +370,7 @@
   },
   {
     "n": 32,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "skill",
     "skill": "infer_codes",
@@ -378,7 +378,7 @@
   },
   {
     "n": 33,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "decision",
     "skill": "infer_codes",
@@ -386,7 +386,7 @@
   },
   {
     "n": 34,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "decision",
     "skill": "infer_codes",
@@ -394,7 +394,7 @@
   },
   {
     "n": 35,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "decision",
     "skill": "infer_codes",
@@ -402,7 +402,7 @@
   },
   {
     "n": 36,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "decision",
     "skill": "infer_codes",
@@ -410,7 +410,7 @@
   },
   {
     "n": 37,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "decision",
     "skill": "infer_codes",
@@ -418,7 +418,7 @@
   },
   {
     "n": 38,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "decision",
     "skill": "infer_codes",
@@ -426,7 +426,7 @@
   },
   {
     "n": 39,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "decision",
     "skill": "infer_codes",
@@ -434,7 +434,7 @@
   },
   {
     "n": 40,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "reflect",
     "skill": "infer_codes",
@@ -442,7 +442,7 @@
   },
   {
     "n": 41,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "reflect",
     "skill": "infer_codes",
@@ -450,7 +450,7 @@
   },
   {
     "n": 42,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "reflect",
     "skill": "infer_codes",
@@ -458,7 +458,7 @@
   },
   {
     "n": 43,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "reflect",
     "skill": "infer_codes",
@@ -466,7 +466,7 @@
   },
   {
     "n": 44,
-    "t": 8.566,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "state",
     "skill": "infer_codes",
@@ -474,7 +474,7 @@
   },
   {
     "n": 45,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "select",
     "skill": "build_claims",
@@ -482,7 +482,7 @@
   },
   {
     "n": 46,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "skill",
     "skill": "build_claims",
@@ -490,7 +490,7 @@
   },
   {
     "n": 47,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "decision",
     "skill": "build_claims",
@@ -498,7 +498,7 @@
   },
   {
     "n": 48,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "CODING",
     "kind": "state",
     "skill": "build_claims",
@@ -506,7 +506,7 @@
   },
   {
     "n": 49,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "transition",
     "skill": "state_machine",
@@ -514,7 +514,7 @@
   },
   {
     "n": 50,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "select",
     "skill": "fetch_plan_data",
@@ -522,7 +522,7 @@
   },
   {
     "n": 51,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "skill",
     "skill": "fetch_plan_data",
@@ -530,7 +530,7 @@
   },
   {
     "n": 52,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "tool",
     "skill": "fetch_plan_data",
@@ -538,7 +538,7 @@
   },
   {
     "n": 53,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "tool",
     "skill": "fetch_plan_data",
@@ -546,7 +546,7 @@
   },
   {
     "n": 54,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "error",
     "skill": "fetch_plan_data",
@@ -554,7 +554,7 @@
   },
   {
     "n": 55,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "replan",
     "skill": "fetch_plan_data",
@@ -562,7 +562,7 @@
   },
   {
     "n": 56,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "tool",
     "skill": "fetch_plan_data",
@@ -570,7 +570,7 @@
   },
   {
     "n": 57,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "tool",
     "skill": "fetch_plan_data",
@@ -578,7 +578,7 @@
   },
   {
     "n": 58,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "tool",
     "skill": "fetch_plan_data",
@@ -586,7 +586,7 @@
   },
   {
     "n": 59,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "tool",
     "skill": "fetch_plan_data",
@@ -594,7 +594,7 @@
   },
   {
     "n": 60,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "error",
     "skill": "fetch_plan_data",
@@ -602,7 +602,7 @@
   },
   {
     "n": 61,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "replan",
     "skill": "fetch_plan_data",
@@ -610,7 +610,7 @@
   },
   {
     "n": 62,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "tool",
     "skill": "fetch_plan_data",
@@ -618,7 +618,7 @@
   },
   {
     "n": 63,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "tool",
     "skill": "fetch_plan_data",
@@ -626,7 +626,7 @@
   },
   {
     "n": 64,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "decision",
     "skill": "fetch_plan_data",
@@ -634,7 +634,7 @@
   },
   {
     "n": 65,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "decision",
     "skill": "fetch_plan_data",
@@ -642,7 +642,7 @@
   },
   {
     "n": 66,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "PLAN_DATA",
     "kind": "state",
     "skill": "fetch_plan_data",
@@ -650,7 +650,7 @@
   },
   {
     "n": 67,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "COB",
     "kind": "transition",
     "skill": "state_machine",
@@ -658,7 +658,7 @@
   },
   {
     "n": 68,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "COB",
     "kind": "select",
     "skill": "determine_cob_order",
@@ -666,7 +666,7 @@
   },
   {
     "n": 69,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "COB",
     "kind": "skill",
     "skill": "determine_cob_order",
@@ -674,7 +674,7 @@
   },
   {
     "n": 70,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "COB",
     "kind": "tool",
     "skill": "determine_cob_order",
@@ -682,7 +682,7 @@
   },
   {
     "n": 71,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "COB",
     "kind": "tool",
     "skill": "determine_cob_order",
@@ -690,7 +690,7 @@
   },
   {
     "n": 72,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "COB",
     "kind": "decision",
     "skill": "determine_cob_order",
@@ -698,7 +698,7 @@
   },
   {
     "n": 73,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "COB",
     "kind": "tool",
     "skill": "determine_cob_order",
@@ -706,7 +706,7 @@
   },
   {
     "n": 74,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "COB",
     "kind": "tool",
     "skill": "determine_cob_order",
@@ -714,7 +714,7 @@
   },
   {
     "n": 75,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "COB",
     "kind": "decision",
     "skill": "determine_cob_order",
@@ -722,7 +722,7 @@
   },
   {
     "n": 76,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "COB",
     "kind": "state",
     "skill": "determine_cob_order",
@@ -730,7 +730,7 @@
   },
   {
     "n": 77,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "transition",
     "skill": "state_machine",
@@ -738,7 +738,7 @@
   },
   {
     "n": 78,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "select",
     "skill": "check_preauth",
@@ -746,7 +746,7 @@
   },
   {
     "n": 79,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "skill",
     "skill": "check_preauth",
@@ -754,7 +754,7 @@
   },
   {
     "n": 80,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "tool",
     "skill": "check_preauth",
@@ -762,7 +762,7 @@
   },
   {
     "n": 81,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "decision",
     "skill": "check_preauth",
@@ -770,7 +770,7 @@
   },
   {
     "n": 82,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "tool",
     "skill": "check_preauth",
@@ -778,7 +778,7 @@
   },
   {
     "n": 83,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "tool",
     "skill": "check_preauth",
@@ -786,7 +786,7 @@
   },
   {
     "n": 84,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "decision",
     "skill": "check_preauth",
@@ -794,7 +794,7 @@
   },
   {
     "n": 85,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "tool",
     "skill": "check_preauth",
@@ -802,7 +802,7 @@
   },
   {
     "n": 86,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "decision",
     "skill": "check_preauth",
@@ -810,7 +810,7 @@
   },
   {
     "n": 87,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "reflect",
     "skill": "check_preauth",
@@ -818,7 +818,7 @@
   },
   {
     "n": 88,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "reflect",
     "skill": "check_preauth",
@@ -826,7 +826,7 @@
   },
   {
     "n": 89,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "reflect",
     "skill": "check_preauth",
@@ -834,7 +834,7 @@
   },
   {
     "n": 90,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "AUTHORIZATION",
     "kind": "state",
     "skill": "check_preauth",
@@ -842,7 +842,7 @@
   },
   {
     "n": 91,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "OPTIMIZATION",
     "kind": "transition",
     "skill": "state_machine",
@@ -850,7 +850,7 @@
   },
   {
     "n": 92,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "OPTIMIZATION",
     "kind": "select",
     "skill": "optimize",
@@ -858,7 +858,7 @@
   },
   {
     "n": 93,
-    "t": 8.567,
+    "t": 8.284,
     "phase": "OPTIMIZATION",
     "kind": "skill",
     "skill": "optimize",
@@ -866,7 +866,7 @@
   },
   {
     "n": 94,
-    "t": 8.567,
+    "t": 8.285,
     "phase": "OPTIMIZATION",
     "kind": "tool",
     "skill": "optimize",
@@ -874,7 +874,7 @@
   },
   {
     "n": 95,
-    "t": 8.567,
+    "t": 8.285,
     "phase": "OPTIMIZATION",
     "kind": "tool",
     "skill": "optimize",
@@ -882,7 +882,7 @@
   },
   {
     "n": 96,
-    "t": 8.567,
+    "t": 8.285,
     "phase": "OPTIMIZATION",
     "kind": "decision",
     "skill": "optimize",
@@ -890,7 +890,7 @@
   },
   {
     "n": 97,
-    "t": 8.568,
+    "t": 8.285,
     "phase": "OPTIMIZATION",
     "kind": "state",
     "skill": "optimize",
@@ -898,7 +898,7 @@
   },
   {
     "n": 98,
-    "t": 8.568,
+    "t": 8.285,
     "phase": "AUDIT",
     "kind": "transition",
     "skill": "state_machine",
@@ -906,7 +906,7 @@
   },
   {
     "n": 99,
-    "t": 8.568,
+    "t": 8.285,
     "phase": "AUDIT",
     "kind": "select",
     "skill": "audit",
@@ -914,7 +914,7 @@
   },
   {
     "n": 100,
-    "t": 8.568,
+    "t": 8.285,
     "phase": "AUDIT",
     "kind": "skill",
     "skill": "audit",
@@ -922,7 +922,7 @@
   },
   {
     "n": 101,
-    "t": 8.568,
+    "t": 8.285,
     "phase": "AUDIT",
     "kind": "reflect",
     "skill": "audit",
@@ -930,7 +930,7 @@
   },
   {
     "n": 102,
-    "t": 8.568,
+    "t": 8.285,
     "phase": "AUDIT",
     "kind": "state",
     "skill": "audit",
@@ -938,7 +938,7 @@
   },
   {
     "n": 103,
-    "t": 8.568,
+    "t": 8.285,
     "phase": "REPORTING",
     "kind": "transition",
     "skill": "state_machine",
@@ -946,7 +946,7 @@
   },
   {
     "n": 104,
-    "t": 8.568,
+    "t": 8.285,
     "phase": "REPORTING",
     "kind": "select",
     "skill": "generate_outputs",
@@ -954,7 +954,7 @@
   },
   {
     "n": 105,
-    "t": 8.568,
+    "t": 8.285,
     "phase": "REPORTING",
     "kind": "skill",
     "skill": "generate_outputs",
@@ -962,10 +962,50 @@
   },
   {
     "n": 106,
-    "t": 9.301,
+    "t": 10.797,
     "phase": "REPORTING",
     "kind": "tool",
     "skill": "generate_outputs",
     "msg": "cost-flow diagram, 3 letters, audio briefing script written"
+  },
+  {
+    "n": 107,
+    "t": 10.797,
+    "phase": "REPORTING",
+    "kind": "tool",
+    "skill": "generate_outputs",
+    "msg": "TTS engine 'say': skipped - RuntimeError: macOS `say` not available"
+  },
+  {
+    "n": 108,
+    "t": 10.797,
+    "phase": "REPORTING",
+    "kind": "tool",
+    "skill": "generate_outputs",
+    "msg": "TTS engine 'espeak': skipped - RuntimeError: espeak-ng not installed"
+  },
+  {
+    "n": 109,
+    "t": 10.797,
+    "phase": "REPORTING",
+    "kind": "tool",
+    "skill": "generate_outputs",
+    "msg": "TTS engine 'flite': skipped - RuntimeError: flite not installed"
+  },
+  {
+    "n": 110,
+    "t": 10.797,
+    "phase": "REPORTING",
+    "kind": "tool",
+    "skill": "generate_outputs",
+    "msg": "TTS engine 'ffmpeg-flite': OK - 114.88s, rms 5059.8"
+  },
+  {
+    "n": 111,
+    "t": 10.797,
+    "phase": "REPORTING",
+    "kind": "decision",
+    "skill": "generate_outputs",
+    "msg": "audio briefing produced with 'ffmpeg-flite' (114.88s) and validated (not silent)"
   }
 ]

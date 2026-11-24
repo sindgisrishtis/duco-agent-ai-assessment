@@ -178,4 +178,5 @@ _Mock plans: Insurer1 = `non_duplication`, Insurer2 = `standard`. Get the real c
 - `letter_2_preauth_secondary_insurer_surgery.pdf` - letter_secondary
 - `letter_3_retro_auth_pt_visits.pdf` - letter_pt_retro
 - `patient_briefing_script.txt` - briefing_script
-- _No TTS engine was available in this environment, so only the audio **script** was written (`patient_briefing_script.txt`); install gTTS/pyttsx3/espeak-ng and re-run to get audio._
+- `patient_briefing.wav` - briefing_audio
+- Audio briefing: engine `ffmpeg-flite` (voice slt), 114.88 s, validated not-silent.

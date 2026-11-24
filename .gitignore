@@ -1,41 +1,7 @@
-# Python
 __pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.mypy_cache/
-
-# Virtual environments
+*.pyc
 .venv/
-venv/
-env/
-
-# Environment variables and secrets
 .env
-.env.*
-!.env.example
-*.pem
-*.key
-secrets/
-credentials/
-
-# Generated outputs
 output/
-outputs/
-*.log
-
-# Jupyter
-.ipynb_checkpoints/
-
-# macOS
+*.egg-info/
 .DS_Store
-
-# IDE
-.vscode/
-.idea/
-
-# Model and large generated files
-*.pth
-*.pt
-*.ckpt
-*.safetensors

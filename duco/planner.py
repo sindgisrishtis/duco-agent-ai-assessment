@@ -123,22 +123,10 @@ class Planner:
     # ------------------------------------------------------------------ OCR strategy selection
     def initial_strategy(self, quality: dict) -> tuple[int, str]:
         if quality["sharpness"] < 4 or quality["contrast"] < 30:
-            return 2, (
-                f"blurry/low-contrast scan "
-                f"(sharpness {quality['sharpness']}, contrast {quality['contrast']}) "
-                "-> sharpen+binarise"
-            )
-
+            return 2, f"blurry/low-contrast scan (sharpness {quality['sharpness']}, contrast {quality['contrast']}) -> sharpen+binarise"
         if quality["min_side"] < 1000:
-            return 1, (
-                f"low resolution ({quality['width']}x{quality['height']}) "
-                "-> upscale+autocontrast"
-            )   
-
-        return 0, (
-            f"clean image ({quality['width']}x{quality['height']}, "
-            f"sharpness {quality['sharpness']}) -> plain grayscale OCR"
-        )
+            return 1, f"low resolution ({quality['width']}x{quality['height']}) -> 2x upscale + autocontrast"
+        return 0, f"clean image ({quality['width']}x{quality['height']}, sharpness {quality['sharpness']}) -> plain grayscale OCR"
 
     def next_strategy(self, issues: list[dict], tried: set, n_strategies: int = 4) -> tuple[int | None, str]:
         text = " ".join(i["msg"].lower() for i in issues if i.get("retry"))

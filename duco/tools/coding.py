@@ -64,11 +64,13 @@ def icd10_from_mri(mri: dict) -> list[dict]:
                     "source": f"MRI: {status} of ACL", "supports": ["29888"], "confidence": 0.9,
                     "note": "ICD-10-CM classifies a complete ACL tear under 'sprain of anterior cruciate ligament'."})
     m = f.get("meniscus", {})
-    if m.get("present") and m.get("compartment") == "medial":
-        out.append({"icd10": f"S83.24{n}A",
-                    "description": f"Other tear of medial meniscus, current injury, {side} knee, initial encounter",
-                    "source": f"MRI: medial meniscus tear ({m.get('location')})", "supports": ["29881"], "confidence": 0.8,
-                    "note": "MRI describes 'oblique/complex' morphology; surgeon/coder may refine to S83.23x (complex) or S83.21x/S83.22x."})
+    if m.get("present") and m.get("compartment") in ("medial", "lateral"):
+        comp = m["compartment"]
+        base = "S83.24" if comp == "medial" else "S83.25"          # S83.24- other tear of MEDIAL meniscus, S83.25- of LATERAL meniscus
+        out.append({"icd10": f"{base}{n}A",
+                    "description": f"Other tear of {comp} meniscus, current injury, {side} knee, initial encounter",
+                    "source": f"MRI: {comp} meniscus tear ({m.get('location')})", "supports": ["29881"], "confidence": 0.8,
+                    "note": "MRI describes 'oblique/complex' morphology; surgeon/coder may refine (complex / bucket-handle / peripheral codes)."})
     if f.get("effusion", {}).get("present"):
         out.append({"icd10": f"M25.46{n}", "description": f"Effusion, {side} knee",
                     "source": "MRI: joint effusion", "supports": [], "confidence": 0.85, "note": "secondary diagnosis"})

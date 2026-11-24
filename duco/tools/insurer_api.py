@@ -63,7 +63,8 @@ class MockInsurerAPI:
         return {"member": member, "active": active, "relationship": m["relationship"] if m else None,
                 "member_id": m["member_id"] if m else None,
                 "coverage_start": m["coverage_start"] if m else None,
-                "is_policyholder": member == self._p["policyholder"]}
+                "is_policyholder": member == self._p["policyholder"],
+                "policyholder_dob": self._p.get("policyholder_dob")}
 
     def get_benefit_rules(self) -> dict:
         self._maybe_fail("get_benefit_rules")

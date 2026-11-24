@@ -115,109 +115,36 @@ _LINE_RE = re.compile(
 )
 
 
-
 def parse_invoice(text: str) -> dict:
-    out: dict = {
-        "doc_type": "pt_invoice",
-        "lines": [],
-        "service_dates": [],
-        "handwritten_notes": [],
-    }
-
-    # Extract invoice number
+    out: dict = {"doc_type": "pt_invoice", "lines": [], "service_dates": [], "handwritten_notes": []}
     if m := re.search(r"No\.?\s*([A-Z]{2}/\d{4}/\d+)", text):
         out["invoice_no"] = m.group(1)
-
-    # Extract invoice date
     if m := re.search(r"Date:\s*(\d{2}/\d{2}/\d{4})", text):
         out["invoice_date"] = iso(m.group(1))
-
-    # Extract patient name
     if m := re.search(r"Patient:\s*([A-Z][a-z]+ [A-Z][a-z]+)", text):
         out["patient"] = m.group(1)
-
-    # Extract provider name
     if m := re.search(r"^\s*([A-Z][A-Z &]{8,})\s*$", text, re.M):
         out["provider"] = m.group(1).title().replace("&", "&")
-
-    # Extract invoice line items
     for raw in text.splitlines():
         line = raw.strip()
-
         if m := _LINE_RE.match(line):
             qty_tok = (m.group("qty") or "").strip()
-
             out["lines"].append({
                 "description": m.group("desc").strip(),
-                "qty_ocr": int(qty_tok) if qty_tok.isdigit() else None,
+                "qty_ocr": int(qty_tok) if qty_tok.isdigit() else None,   # may be garbled by OCR
                 "rate": to_decimal(m.group("rate")),
                 "amount": to_decimal(m.group("amt")),
             })
-
-    # Extract total amount
-    if m := re.search(
-        r"TOTAL\s*(?:Rs\.?|₹)?\s*([\d,]+\.\d{2})",
-        text,
-        re.I,
-    ):
+    if m := re.search(r"TOTAL\s*(?:Rs\.?|₹)?\s*([\d,]+\.\d{2})", text, re.I):
         out["total"] = to_decimal(m.group(1))
-
-    # Extract service dates
     if "Dates of service" in text:
         block = text.split("Dates of service", 1)[1].split("Payment", 1)[0]
-
-        # Repair OCR-split year fragments.
-        # Example: 23/10/2 appears in the date block,
-        # while the remaining 026 appears at the end.
-        partial_match = re.search(
-            r"\b(\d{2}/\d{2}/\d)(?=\s|$)",
-            block,
-        )
-
-        orphan_match = re.search(
-            r"(?<!\d)(\d{3})\s*$",
-            block,
-        )
-
-        if partial_match and orphan_match:
-            block = (
-                block[:partial_match.start(1)]
-                + partial_match.group(1)
-                + orphan_match.group(1)
-                + block[partial_match.end(1):orphan_match.start(1)]
-                + block[orphan_match.end(1):]
-            )
-
-        # Handle adjacent split year fragments as well
-        block = re.sub(
-            r"(\b\d{2}/\d{2}/\d)\s+(\d{3}\b)",
-            r"\g<1>\g<2>",
-            block,
-        )
-
-        dates = [
-            f"{year}-{month}-{day}"
-            for day, month, year in DATE_RE.findall(block)
-        ]
-
-        # Remove duplicates while preserving order
-        out["service_dates"] = list(dict.fromkeys(dates))
-
-    # Extract handwritten notes
-    if "Payment status" in text:
+        out["service_dates"] = [f"{y}-{mo}-{d}" for d, mo, y in DATE_RE.findall(block)]
+    if "Payment status" in text:  # everything after the printed footer = hand-written margin notes
         tail = text.split("Payment status", 1)[1].splitlines()[1:]
-        out["handwritten_notes"] = [
-            t.strip() for t in tail if len(t.strip()) > 8
-        ]
-
-    # Determine payment status
-    out["payment_status"] = (
-        "unpaid" if re.search(r"UNPAID", text, re.I) else "unknown"
-    )
-
+        out["handwritten_notes"] = [t.strip() for t in tail if len(t.strip()) > 8]
+    out["payment_status"] = "unpaid" if re.search(r"UNPAID", text, re.I) else "unknown"
     return out
-
-
 
 
 # --------------------------------------------------------------------------- surgeon estimate parser

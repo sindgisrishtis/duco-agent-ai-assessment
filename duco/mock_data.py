@@ -10,6 +10,8 @@ Run:  python -m duco.mock_data
 from __future__ import annotations
 
 import random
+from dataclasses import dataclass
+from datetime import date, timedelta
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -53,8 +55,71 @@ def _paper(w: int, h: int, tint=(250, 247, 238), seed=7) -> Image.Image:
     return img
 
 
-def make_invoice(path: Path) -> None:
-    w, h = 1300, 1500
+
+@dataclass
+class InvoiceSpec:
+    visits: int = 12
+    rate: int = 2250
+    eval_fee: int = 3000
+    rotate: float = 1.6          # scan skew (degrees)
+    blur: float = 0.8
+    scale: float = 1.0           # <1.0 simulates a low-resolution scan
+
+    @property
+    def total(self) -> int:
+        return self.eval_fee + self.visits * self.rate
+
+    @property
+    def dates(self) -> list[str]:
+        if self.visits <= 12:
+            return PT_SESSION_DATES[: self.visits]
+        d, extra = date(2026, 10, 6), []
+        for k in range(self.visits - 12):          # earlier visits, stepping back 3-4 days
+            d -= timedelta(days=3 if k % 2 == 0 else 4)
+            extra.append(d.strftime("%d/%m/%Y"))
+        return extra[::-1] + PT_SESSION_DATES
+
+
+@dataclass
+class EstimateSpec:
+    lines: tuple = (("29888", 350000), ("29881", 100000))
+    side: str = "RIGHT"
+    dos: str = "15/12/2026"
+    rotate: float = -0.7
+    blur: float = 0.6
+    scale: float = 1.0
+
+    @property
+    def total(self) -> int:
+        return sum(a for _, a in self.lines)
+
+
+@dataclass
+class MRISpec:
+    side: str = "right"
+    acl: str = "complete"            # complete | partial
+    meniscus: str | None = "medial"  # medial | lateral | None
+
+
+CPT_TEXT = {"29888": "Arthroscopically aided ACL reconstruction", "29881": "Arthroscopy, knee, surgical; with meniscectomy"}
+
+
+def grp(n: int, decimals: bool = False) -> str:
+    """Indian digit grouping: 450000 -> '4,50,000' (optionally '.00')."""
+    s = str(int(n))
+    head, tail = s[:-3], s[-3:]
+    parts = []
+    while len(head) > 2:
+        parts.insert(0, head[-2:]); head = head[:-2]
+    if head:
+        parts.insert(0, head)
+    out = ",".join(parts + [tail]) if parts else tail
+    return out + (".00" if decimals else "")
+
+
+def make_invoice(path: Path, spec: InvoiceSpec | None = None) -> None:
+    spec = spec or InvoiceSpec()
+    w, h = 1300, 1500 + 40 * max(0, (len(spec.dates) + 5) // 6 - 2)
     img = _paper(w, h)
     d = ImageDraw.Draw(img)
     f_h, f_b, f_s = _font("DejaVuSans-Bold.ttf", 40), _font("DejaVuSans.ttf", 28), _font("DejaVuSans.ttf", 24)
@@ -76,8 +141,8 @@ def make_invoice(path: Path) -> None:
     d.text((800, y0 + 14), "Rate (Rs.)", font=f_bb, fill=(0, 0, 0))
     d.text((1020, y0 + 14), "Amount (Rs.)", font=f_bb, fill=(0, 0, 0))
     rows = [
-        ("Physical Therapy Evaluation", "1", "3,000.00", "3,000.00"),
-        ("Therapeutic Exercise Session", "12", "2,250.00", "27,000.00"),
+        ("Physical Therapy Evaluation", "1", grp(spec.eval_fee, True), grp(spec.eval_fee, True)),
+        ("Therapeutic Exercise Session", str(spec.visits), grp(spec.rate, True), grp(spec.visits * spec.rate, True)),
     ]
     y = y0 + 85
     for desc, qty, rate, amt in rows:
@@ -87,18 +152,20 @@ def make_invoice(path: Path) -> None:
         d.text((1060, y), amt, font=f_b, fill=(0, 0, 0))
         y += 60
     d.line((70, y + 5, w - 70, y + 5), fill=(0, 0, 0), width=2)
-    d.text((690, y + 30), "TOTAL  Rs. 30,000.00", font=f_bb, fill=(0, 0, 0))
+    d.text((690, y + 30), f"TOTAL  Rs. {grp(spec.total, True)}", font=f_bb, fill=(0, 0, 0))
     d.text((70, y + 100), "Dates of service:", font=f_bb, fill=(0, 0, 0))
-    d.text((70, y + 145), "  ".join(PT_SESSION_DATES[:6]), font=f_s, fill=(0, 0, 0))
-    d.text((70, y + 185), "  ".join(PT_SESSION_DATES[6:]), font=f_s, fill=(0, 0, 0))
+    dts = spec.dates
+    for r in range(0, len(dts), 6):
+        d.text((70, y + 145 + 40 * (r // 6)), "  ".join(dts[r:r + 6]), font=f_s, fill=(0, 0, 0))
+    y += 40 * max(0, (len(dts) + 5) // 6 - 2)
     d.text((70, y + 250), "Payment status: UNPAID. Please settle on receipt.", font=f_b, fill=(120, 0, 0))
 
     # hand-written notes (blue ink, tilted)
     note = Image.new("RGBA", (1100, 330), (0, 0, 0, 0))
     nd = ImageDraw.Draw(note)
     ink = (20, 40, 150, 255)
-    nd.text((10, 10), "Chronic low back pain - 12 visits done", font=f_hand, fill=ink)
-    nd.text((10, 70), "Balance Rs 30,000 pending - pls clear by 30/11", font=f_hand, fill=ink)
+    nd.text((10, 10), f"Chronic low back pain - {spec.visits} visits done", font=f_hand, fill=ink)
+    nd.text((10, 70), f"Balance Rs {grp(spec.total)} pending - pls clear by 30/11", font=f_hand, fill=ink)
     nd.text((10, 130), "Rate card checked & total verified - Sunita (billing)", font=f_hand, fill=ink)
     nd.text((10, 190), "Insurance claim form given to patient", font=f_hand, fill=ink)
     note = note.rotate(-2.0, expand=True, resample=Image.BICUBIC)
@@ -111,12 +178,15 @@ def make_invoice(path: Path) -> None:
         sd.line((x1, y1, x2, y2), fill=(0, 0, 0, 38), width=5)
         sd.line((x1 + 6, y1 + 6, x2 + 6, y2 + 6), fill=(255, 255, 255, 60), width=3)
     img = Image.alpha_composite(img.convert("RGBA"), shade).convert("RGB")
-    img = img.rotate(1.6, expand=True, fillcolor=(205, 205, 205), resample=Image.BICUBIC)
-    img = img.filter(ImageFilter.GaussianBlur(0.8))
+    img = img.rotate(spec.rotate, expand=True, fillcolor=(205, 205, 205), resample=Image.BICUBIC)
+    img = img.filter(ImageFilter.GaussianBlur(spec.blur))
+    if spec.scale != 1.0:
+        img = img.resize((int(img.width * spec.scale), int(img.height * spec.scale)), Image.LANCZOS)
     img.save(path)
 
 
-def make_estimate(path: Path) -> None:
+def make_estimate(path: Path, spec: EstimateSpec | None = None) -> None:
+    spec = spec or EstimateSpec()
     w, h = 1500, 900
     img = _paper(w, h, tint=(244, 248, 252), seed=11)
     d = ImageDraw.Draw(img)
@@ -125,29 +195,29 @@ def make_estimate(path: Path) -> None:
     d.text((60, 95), "Surgeon: Dr. Kunal Mehta, MS Ortho (Sports Medicine)   Reg. No. MMC-2011-05-1234", font=_font("DejaVuSans.ttf", 22), fill=(40, 40, 40))
     d.line((60, 140, w - 60, 140), fill=(10, 40, 90), width=3)
     d.text((60, 165), "ESTIMATE / PROFORMA BILL - PLANNED PROCEDURE", font=f_h, fill=(0, 0, 0))
-    d.text((60, 235), "Patient: Aarav Sen      Side: RIGHT knee      Proposed date of surgery: 15/12/2026", font=f_b, fill=(0, 0, 0))
+    d.text((60, 235), f"Patient: Aarav Sen      Side: {spec.side} knee      Proposed date of surgery: {spec.dos}", font=f_b, fill=(0, 0, 0))
     d.text((60, 290), "Admission type: Day-care / 1 night observation", font=f_b, fill=(0, 0, 0))
     y = 370
     d.rectangle((60, y, w - 60, y + 55), fill=(215, 225, 240))
     d.text((80, y + 12), "Code & description", font=f_bb, fill=(0, 0, 0))
     d.text((1230, y + 12), "Amount (Rs.)", font=f_bb, fill=(0, 0, 0))
-    lines = [
-        ("CPT 29888  Arthroscopically aided ACL reconstruction", "3,50,000"),
-        ("CPT 29881  Arthroscopy, knee, surgical; with meniscectomy", "1,00,000"),
-    ]
+    lines = [(f"CPT {c}  {CPT_TEXT[c]}", grp(a)) for c, a in spec.lines]
     y += 80
     for text, amt in lines:
         d.text((80, y), text, font=f_b, fill=(0, 0, 0))
         d.text((1270, y), amt, font=f_b, fill=(0, 0, 0))
         y += 62
     d.line((60, y + 5, w - 60, y + 5), fill=(0, 0, 0), width=2)
-    d.text((880, y + 25), "ESTIMATED TOTAL  Rs. 4,50,000", font=f_bb, fill=(0, 0, 0))
+    d.text((880, y + 25), f"ESTIMATED TOTAL  Rs. {grp(spec.total)}", font=f_bb, fill=(0, 0, 0))
     d.text((60, y + 110), "Estimate valid for 30 days. Implants/consumables included. Subject to final billing.", font=_font("DejaVuSans.ttf", 21), fill=(80, 80, 80))
-    img = img.rotate(-0.7, expand=True, fillcolor=(210, 210, 210), resample=Image.BICUBIC).filter(ImageFilter.GaussianBlur(0.6))
+    img = img.rotate(spec.rotate, expand=True, fillcolor=(210, 210, 210), resample=Image.BICUBIC).filter(ImageFilter.GaussianBlur(spec.blur))
+    if spec.scale != 1.0:
+        img = img.resize((int(img.width * spec.scale), int(img.height * spec.scale)), Image.LANCZOS)
     img.save(path, quality=82)
 
 
-def make_mri_pdf(path: Path) -> None:
+def make_mri_pdf(path: Path, spec: MRISpec | None = None) -> None:
+    spec = spec or MRISpec()
     c = canvas.Canvas(str(path), pagesize=A4)
     W, H = A4
     y = H - 25 * mm
@@ -160,19 +230,20 @@ def make_mri_pdf(path: Path) -> None:
 
     line("CITY DIAGNOSTIC IMAGING CENTRE - MUMBAI", 14, True, 8)
     line("Department of Musculoskeletal Radiology", 10, False, 9)
-    line("MRI REPORT - KNEE (RIGHT), NON-CONTRAST", 12, True, 9)
+    line(f"MRI REPORT - KNEE ({spec.side.upper()}), NON-CONTRAST", 12, True, 9)
     line("Patient: Aarav Sen        Age/Sex: 36 / M        Study date: 28/10/2026", gap=5.5)
     line("Referring physician: Dr. Kunal Mehta        Accession: MR-2026-045512", gap=8)
     line("CLINICAL HISTORY:", bold=True)
-    line("Twisting injury to the right knee while playing football. Pain, swelling and instability.", gap=8)
+    line(f"Twisting injury to the {spec.side} knee while playing football. Pain, swelling and instability.", gap=8)
     line("TECHNIQUE:", bold=True)
-    line("Multiplanar, multisequence MRI of the right knee on a 1.5T scanner.", gap=8)
+    line(f"Multiplanar, multisequence MRI of the {spec.side} knee on a 1.5T scanner.", gap=8)
     line("FINDINGS:", bold=True)
+    men_lines = ([f"Menisci: Tear of the posterior horn of the {spec.meniscus} meniscus (oblique/complex morphology).",
+                  f"  {'Lateral' if spec.meniscus == 'medial' else 'Medial'} meniscus is intact."] if spec.meniscus else ["Menisci: Both menisci are intact."])
     for t in [
-        "Anterior cruciate ligament: Complete tear of the anterior cruciate ligament (ACL) with",
+        f"Anterior cruciate ligament: {spec.acl.capitalize()} tear of the anterior cruciate ligament (ACL) with",
         "  discontinuity of fibres and a wavy, lax appearance of the residual stump.",
-        "Menisci: Tear of the posterior horn of the medial meniscus (oblique/complex morphology).",
-        "  Lateral meniscus is intact.",
+        *men_lines,
         "Collateral ligaments and PCL: Intact.",
         "Articular cartilage: No full-thickness chondral defect.",
         "Joint: Moderate joint effusion with bone-marrow oedema in the lateral femoral condyle and",
@@ -181,36 +252,42 @@ def make_mri_pdf(path: Path) -> None:
         line(t, gap=5.2)
     y -= 3 * mm
     line("IMPRESSION:", bold=True)
-    line("1. Complete tear of the anterior cruciate ligament (ACL), right knee.", gap=5.5)
-    line("2. Medial meniscus tear (posterior horn), right knee.", gap=5.5)
-    line("3. Moderate joint effusion.", gap=12)
+    n = 1
+    line(f"{n}. {spec.acl.capitalize()} tear of the anterior cruciate ligament (ACL), {spec.side} knee.", gap=5.5); n += 1
+    if spec.meniscus:
+        line(f"{n}. {spec.meniscus.capitalize()} meniscus tear (posterior horn), {spec.side} knee.", gap=5.5); n += 1
+    line(f"{n}. Moderate joint effusion.", gap=12)
     line("Dr. S. Iyer, MD (Radiodiagnosis) - Consultant Radiologist", 10)
     c.save()
 
 
-def invoice_transcript() -> str:
+def invoice_transcript(spec: InvoiceSpec | None = None) -> str:
+    spec = spec or InvoiceSpec()
+    dts = spec.dates
     return "\n".join([
         "SPINE & MOTION PHYSIOTHERAPY CLINIC", "Linking Road, Bandra West, Mumbai 400050   |   GSTIN 27AAAXX0000X1Z5",
         "TAX INVOICE   No. SM/2026/1187        Date: 14/11/2026", "Patient: Priya Sen        Age/Sex: 34 / F",
         "Referred by: Dr. A. Rao (Orthopaedics)", "Description Qty Rate (Rs.) Amount (Rs.)",
-        "Physical Therapy Evaluation 1 3,000.00 3,000.00", "Therapeutic Exercise Session 12 2,250.00 27,000.00",
-        "TOTAL  Rs. 30,000.00", "Dates of service:", "  ".join(PT_SESSION_DATES[:6]), "  ".join(PT_SESSION_DATES[6:]),
-        "Payment status: UNPAID. Please settle on receipt.", "Chronic low back pain - 12 visits done",
-        "Balance Rs 30,000 pending - pls clear by 30/11", "Rate card checked & total verified - Sunita (billing)",
+        f"Physical Therapy Evaluation 1 {grp(spec.eval_fee, True)} {grp(spec.eval_fee, True)}",
+        f"Therapeutic Exercise Session {spec.visits} {grp(spec.rate, True)} {grp(spec.visits * spec.rate, True)}",
+        f"TOTAL  Rs. {grp(spec.total, True)}", "Dates of service:", *["  ".join(dts[r:r + 6]) for r in range(0, len(dts), 6)],
+        "Payment status: UNPAID. Please settle on receipt.", f"Chronic low back pain - {spec.visits} visits done",
+        f"Balance Rs {grp(spec.total)} pending - pls clear by 30/11", "Rate card checked & total verified - Sunita (billing)",
         "Insurance claim form given to patient"])
 
 
-def estimate_transcript() -> str:
+def estimate_transcript(spec: EstimateSpec | None = None) -> str:
+    spec = spec or EstimateSpec()
     return "\n".join([
         "HARBOURVIEW ORTHOPAEDIC & SPORTS INJURY CENTRE, ANDHERI (W), MUMBAI",
         "Surgeon: Dr. Kunal Mehta, MS Ortho (Sports Medicine)   Reg. No. MMC-2011-05-1234",
         "ESTIMATE / PROFORMA BILL - PLANNED PROCEDURE",
-        "Patient: Aarav Sen      Side: RIGHT knee      Proposed date of surgery: 15/12/2026",
-        "CPT 29888  Arthroscopically aided ACL reconstruction 3,50,000",
-        "CPT 29881  Arthroscopy, knee, surgical; with meniscectomy 1,00,000", "ESTIMATED TOTAL  Rs. 4,50,000"])
+        f"Patient: Aarav Sen      Side: {spec.side} knee      Proposed date of surgery: {spec.dos}",
+        *[f"CPT {c}  {CPT_TEXT[c]} {grp(a)}" for c, a in spec.lines], f"ESTIMATED TOTAL  Rs. {grp(spec.total)}"])
 
 
-def generate_all(data_dir: Path = DATA_DIR) -> dict[str, Path]:
+def generate_all(data_dir: Path = DATA_DIR, invoice: InvoiceSpec | None = None, estimate: EstimateSpec | None = None,
+                 mri: MRISpec | None = None, sidecars: bool = True) -> dict[str, Path]:
     data_dir.mkdir(parents=True, exist_ok=True)
     paths = {
         "invoice": data_dir / "priya_pt_invoice.png",
@@ -218,14 +295,15 @@ def generate_all(data_dir: Path = DATA_DIR) -> dict[str, Path]:
         "estimate": data_dir / "surgeon_estimate.jpg",
         "query": data_dir / "user_query.txt",
     }
-    make_invoice(paths["invoice"])
-    make_mri_pdf(paths["mri"])
-    make_estimate(paths["estimate"])
+    make_invoice(paths["invoice"], invoice)
+    make_mri_pdf(paths["mri"], mri)
+    make_estimate(paths["estimate"], estimate)
     paths["query"].write_text(USER_QUERY + "\n", encoding="utf-8")
     # SIMULATION FALLBACK: a plain-text transcript of what is printed on each image. The agent only uses it if every real OCR
     # strategy fails (e.g. Tesseract missing/misreading on this machine) and says so loudly in the trace and review items.
-    (data_dir / "priya_pt_invoice.png.ocr.txt").write_text(invoice_transcript() + "\n", encoding="utf-8")
-    (data_dir / "surgeon_estimate.jpg.ocr.txt").write_text(estimate_transcript() + "\n", encoding="utf-8")
+    if sidecars:
+        (data_dir / "priya_pt_invoice.png.ocr.txt").write_text(invoice_transcript(invoice) + "\n", encoding="utf-8")
+        (data_dir / "surgeon_estimate.jpg.ocr.txt").write_text(estimate_transcript(estimate) + "\n", encoding="utf-8")
     return paths
 
 
