@@ -170,8 +170,22 @@ def determine_order(patient: str, eligibility: dict[str, dict]) -> dict:
                 "rationale": f"{patient} is the policyholder on Plan {p} and only a dependent on Plan {s}, so Plan {p} pays first."}
 
     is_child = all(eligibility[k]["relationship"] == "child" for k in keys)
-    trace.append({"rule": "2. Birthday rule (dependent children of both parents)", "applicable": is_child,
-                  "detail": "not applicable - patient is a spouse/adult" if not is_child else "needs both parents' dates of birth"})
+    dobs = {k: eligibility[k].get("policyholder_dob") for k in keys}
+    if is_child and all(dobs.values()):
+        md = {k: tuple(int(x) for x in dobs[k].split("-")[1:3]) for k in keys}       # (month, day) - the year is ignored
+        r2 = {"rule": "2. Birthday rule (dependent children of both parents)", "applicable": True,
+              "detail": {k: f"policyholder birthday {md[k][1]:02d}/{md[k][0]:02d}" for k in keys}}
+        trace.append(r2)
+        if md[a] != md[b]:
+            p = min(keys, key=lambda k: md[k])
+            s = b if p == a else a
+            return {"patient": patient, "primary": p, "secondary": s, "rule_applied": r2["rule"], "trace": trace,
+                    "rationale": f"{patient} is a dependent child on both plans; the policyholder whose birthday falls earlier in the calendar year "
+                                 f"(Plan {p}) is primary (birthday rule)."}
+        r2["detail"]["result"] = "same birthday - falls through to rule 3"
+    else:
+        trace.append({"rule": "2. Birthday rule (dependent children of both parents)", "applicable": False,
+                      "detail": "not applicable - patient is a spouse/adult" if not is_child else "needs both policyholders' dates of birth"})
 
     starts = {k: eligibility[k]["coverage_start"] for k in keys}
     p = min(keys, key=lambda k: starts[k])

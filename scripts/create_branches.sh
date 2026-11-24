@@ -26,7 +26,7 @@ c "chore(git): add commit-msg and pre-push hooks to enforce semantic commits and
 c "docs(github): add pull request template" .github/pull_request_template.md
 
 branch feature/mock-inputs
-c "feat(data): add generator for the four multi-modal mock inputs" duco/__init__.py duco/tools/__init__.py duco/outputs/__init__.py duco/mock_data.py
+c "feat(data): add parameterised generator for the four multi-modal mock inputs with bundled fonts" duco/fonts.py duco/assets duco/__init__.py duco/tools/__init__.py duco/outputs/__init__.py duco/mock_data.py
 c "chore(data): add generated invoice, estimate, MRI and query input files" data
 
 branch feature/insurer-api-and-coding
@@ -47,6 +47,7 @@ c "test(cob): add hand-calculated COB cases and randomised invariant tests" test
 branch feature/multi-modal-outputs
 c "feat(outputs): add Sankey cost-flow diagram" duco/outputs/sankey.py
 c "feat(outputs): add interactive offline HTML cost-flow with hover and click highlighting" duco/outputs/sankey_html.py
+c "feat(audio): add offline TTS engine selection with output validation and an in-browser speech player" duco/outputs/tts.py duco/outputs/speak_html.py tests/test_tts.py
 c "feat(outputs): add pre-auth, COB-intimation and retro-auth letter PDFs" duco/outputs/letters.py
 c "feat(outputs): add plain-language patient briefing with optional TTS" duco/outputs/briefing.py
 c "feat(outputs): add markdown report, JSON breakdown and agent trace writers" duco/outputs/report.py
@@ -61,6 +62,10 @@ branch feature/streamlit-dashboard
 c "feat(service): add UI-facing analysis session with review checkpoint and result tables" duco/service.py
 c "feat(ui): add Streamlit dashboard with upload, review, results, letters, cost flow and agent trace" app.py .streamlit
 c "test(ui): add service workflow tests and Streamlit app smoke test" tests/test_service.py tests/test_app_smoke.py
+
+branch feature/evaluation-suite
+c "feat(eval): add independent oracle, parameterised cases and evaluation harness" eval
+c "test(eval): add oracle hand-checks, order-of-benefit cases and mutation test" tests/test_eval.py
 
 branch feature/docs-and-ci
 cp /tmp/README.final.md README.md

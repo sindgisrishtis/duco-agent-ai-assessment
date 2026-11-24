@@ -99,8 +99,9 @@ class TestAppSmoke(unittest.TestCase):
             self.assertEqual(st.session_state["stage"], "complete")
             sess = st.session_state["sess"]
             self.assertEqual(str(sess.headline()["oop"]), "66500.00")
-            self.assertEqual(len(st.html), 1)                        # interactive Sankey embedded
-            self.assertIn("Cost flow diagram", st.html[0])
+            self.assertEqual(len(st.html), 2)                        # browser read-aloud player + interactive Sankey
+            self.assertTrue(any("speechSynthesis" in h for h in st.html))
+            self.assertTrue(any("Cost flow diagram" in h for h in st.html))
             labels = [d[0] for d in st.downloads]
             self.assertTrue(any("primary insurer" in l for l in labels) and any("zip" in l for l in labels))
             self.assertGreaterEqual(len([l for l in labels if l.startswith("⬇")]), 7)

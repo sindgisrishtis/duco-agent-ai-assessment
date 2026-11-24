@@ -44,6 +44,7 @@ declare -a BR=(
   "feature/multi-modal-outputs|feat(outputs): cost-flow diagram, letters, briefing, report"
   "feature/agent-orchestrator|feat(agent): agentic orchestrator with re-planning"
   "feature/streamlit-dashboard|feat(ui): Streamlit dashboard and service layer"
+  "feature/evaluation-suite|feat(eval): evaluation set with independent oracle"
   "feature/docs-and-ci|docs: README, CI and sample output"
 )
 prev=main

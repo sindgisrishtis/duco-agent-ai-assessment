@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 from decimal import Decimal
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
@@ -113,6 +114,14 @@ def page_upload(cfg, today, faults):
         mri = st.file_uploader("MRI report (PDF)", type=["pdf"], key="up_mri")
         qry = st.file_uploader("Your question (text / voice transcript)", type=["txt"], key="up_qry")
     typed = st.text_area("...or type your question", "", placeholder="Which plan pays first? How much will we pay ourselves? Please prepare pre-auth letters.", key="up_typed")
+    ev = svc.eval_summary()
+    if ev:
+        sm = ev["summary"]
+        with st.expander(f"System evaluation: {sm['cases_passed']}/{sm['cases']} test cases passed, {sm['checks_passed']}/{sm['checks_total']} checks"):
+            st.caption("Synthetic cases with known answers (extraction, order of benefits, to-the-paisa payments, authorizations, outputs, resilience). "
+                       "Run `python -m eval.run_eval` to refresh. These measure internal correctness on mock data - not real-world accuracy.")
+            st.dataframe(pd.DataFrame([{"Category": c.title(), "Passed": v["passed"], "Total": v["total"], "Rate": f"{v['rate']}%"} for c, v in sm["by_category"].items()]), hide_index=True)
+            st.dataframe(pd.DataFrame(ev["rows"]), hide_index=True)
     ready = bool(inv and est and mri and (qry or typed.strip()))
     b1, b2 = st.columns([1, 1])
     use_sample = b1.button("Use sample case", type="primary")
@@ -234,13 +243,19 @@ def page_results(sess: svc.AnalysisSession, cfg, today, faults):
         st.checkbox("Ask the surgeon to fill in the highlighted clinical details in the letters and sign them", key="todo_sign")
         st.checkbox("Keep every bill and payment letter - send the first insurer's payment letter to the second insurer", key="todo_keep")
         disclaimer()
-        with st.expander("Audio briefing (plain-language script)"):
-            outs = sess.facts["outputs"]
-            st.write(outs["briefing_script"].read_text(encoding="utf-8"))
-            if outs.get("briefing_audio"):
-                st.audio(str(outs["briefing_audio"]))
+        with st.expander("🔊 Audio briefing - listen to this summary", expanded=True):
+            au = sess.audio_info()
+            if au.get("path"):
+                st.audio(au["path"])
+                st.caption(f"Recorded offline with '{au['engine']}' (voice: {au.get('voice')}), about {au.get('duration_s')} s. Nothing was sent over the network.")
+                st.download_button("⬇ Download audio", Path(au["path"]).read_bytes(), file_name=Path(au["path"]).name,
+                                   mime="audio/wav" if au["path"].endswith(".wav") else "audio/mpeg", key="dl_audio")
             else:
-                st.caption("No text-to-speech engine is installed on this machine, so only the script is available (install gTTS, pyttsx3 or espeak-ng for audio).")
+                st.info("No offline speech engine was found on this computer, so use the player below (your browser reads the text aloud). "
+                        "On a Mac the built-in `say` is used automatically; on Linux install `espeak-ng`.")
+            components.html(sess.speak_html(), height=360, scrolling=True)
+            with st.expander("Read the script"):
+                st.write(au["script"])
 
     with tabs[1]:
         for r in cob:

@@ -264,9 +264,6 @@ class DuCOAgent:
             doc, issues = self._eval(st, key)
             att = st.attempts[key][-1]
             att["score"], att["issues"] = self.planner.score_attempt(issues), [i["msg"] for i in issues]
-            #if key == "invoice":
-                #print("DEBUG ATTEMPT:", att)
-                #print("DEBUG INVOICE DATES:", f.get("invoice_raw", {}).get("service_dates"))
             for i in issues:
                 st.log("reflect", "validate_documents", f"{key}: [{i['severity']}] {i['msg']} (attempt {len(st.attempts[key])}, score {att['score']})")
             if any(i["retry"] for i in issues):
@@ -569,6 +566,13 @@ class DuCOAgent:
             st.log("decision", "generate_outputs", "letters skipped (not requested in the plan)")
         paths.update(briefing.generate_briefing(facts, self.out))
         st.log("tool", "generate_outputs", f"cost-flow diagram, {len([k for k in paths if k.startswith('letter')])} letters, audio briefing script written")
+        au = facts.get("audio", {})
+        for t in au.get("tried", []):
+            st.log("tool", "generate_outputs", f"TTS engine '{t['engine']}': {'OK' if t['ok'] else 'skipped'} - {t['detail']}")
+        if au.get("engine"):
+            st.log("decision", "generate_outputs", f"audio briefing produced with '{au['engine']}' ({au.get('duration_s')}s) and validated (not silent)")
+        else:
+            st.log("decision", "generate_outputs", "no offline TTS engine worked -> audio briefing falls back to script + in-browser speech in the dashboard")
         facts["outputs"] = paths
         paths.update(report.write_reports(facts, st, self.out))
         (self.out / "agent_trace.md").write_text(report.trace_markdown(st), encoding="utf-8")

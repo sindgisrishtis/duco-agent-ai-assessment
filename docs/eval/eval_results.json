@@ -1,0 +1,3225 @@
+{
+  "summary": {
+    "cases": 17,
+    "cases_passed": 17,
+    "checks_passed": 479,
+    "checks_total": 479,
+    "by_category": {
+      "extraction": {
+        "passed": 192,
+        "total": 192,
+        "rate": 100.0
+      },
+      "cob": {
+        "passed": 41,
+        "total": 41,
+        "rate": 100.0
+      },
+      "math": {
+        "passed": 112,
+        "total": 112,
+        "rate": 100.0
+      },
+      "auth": {
+        "passed": 12,
+        "total": 12,
+        "rate": 100.0
+      },
+      "outputs": {
+        "passed": 120,
+        "total": 120,
+        "rate": 100.0
+      },
+      "resilience": {
+        "passed": 2,
+        "total": 2,
+        "rate": 100.0
+      }
+    },
+    "fallback_transcript_cases": []
+  },
+  "mode": "ocr_only",
+  "results": [
+    {
+      "id": "baseline",
+      "title": "The sample case from the brief",
+      "tags": [
+        "baseline"
+      ],
+      "note": "Hand-verified: PT first -> PT 21,500 + surgery 45,000.",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 10,
+          "total": 10
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "30000.00 vs 30000"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 350000), ('29881', 100000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.241A', 'S83.511A'] vs ['S83.241A', 'S83.511A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['PT', 'SX'] vs ['PT', 'SX']"
+          }
+        ],
+        "math": [
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "30000.00 vs 30000.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "4500.00 vs 4500.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "4000.00 vs 4000.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "21500.00 vs 21500.00"
+          },
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "450000.00 vs 450000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "376000.00 vs 376000.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "29000.00 vs 29000.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "45000.00 vs 45000.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "66500.00 vs 66500.00"
+          },
+          {
+            "name": "hand_golden_oop",
+            "ok": true,
+            "detail": "66500.00 vs hand 66500"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_3_retro_auth_pt_visits.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "grayscale_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [],
+      "oop": "66500.00",
+      "expected_oop": "66500.00",
+      "passed": true,
+      "seconds": 11.4
+    },
+    {
+      "id": "pt_8_visits",
+      "title": "8 PT visits: no retro-auth needed; best order flips to surgery-first",
+      "tags": [
+        "order",
+        "authorization"
+      ],
+      "note": "Hand-verified: surgery-first 67,500 beats PT-first 69,600 (chronological order is NOT optimal here).",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 10,
+          "total": 10
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "21000.00 vs 21000"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "8 vs 8"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "8 vs 8"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 350000), ('29881', 100000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.241A', 'S83.511A'] vs ['S83.241A', 'S83.511A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['SX', 'PT'] vs ['SX', 'PT']"
+          }
+        ],
+        "math": [
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "450000.00 vs 450000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "350000.00 vs 350000.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "32500.00 vs 32500.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "67500.00 vs 67500.00"
+          },
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "21000.00 vs 21000.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "18900.00 vs 18900.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "2100.00 vs 2100.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "0.00 vs 0.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "67500.00 vs 67500.00"
+          },
+          {
+            "name": "hand_golden_oop",
+            "ok": true,
+            "detail": "67500.00 vs hand 67500"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_unneeded_retro_letter",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "grayscale_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [],
+      "oop": "67500.00",
+      "expected_oop": "67500.00",
+      "passed": true,
+      "seconds": 9.8
+    },
+    {
+      "id": "pt_22_visits",
+      "title": "22 PT visits: exceeds both plans' annual PT limits (20 / 15)",
+      "tags": [
+        "limits",
+        "authorization"
+      ],
+      "note": "",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 9,
+          "total": 9
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "52500.00 vs 52500"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "22 vs 22"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "22 vs 22"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 350000), ('29881', 100000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.241A', 'S83.511A'] vs ['S83.241A', 'S83.511A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['PT', 'SX'] vs ['PT', 'SX']"
+          }
+        ],
+        "math": [
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "52500.00 vs 52500.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "20700.00 vs 20700.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "9400.00 vs 9400.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "22400.00 vs 22400.00"
+          },
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "450000.00 vs 450000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "377350.00 vs 377350.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "27650.00 vs 27650.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "45000.00 vs 45000.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "67400.00 vs 67400.00"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_3_retro_auth_pt_visits.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "grayscale_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [],
+      "oop": "67400.00",
+      "expected_oop": "67400.00",
+      "passed": true,
+      "seconds": 11.5
+    },
+    {
+      "id": "left_knee_lateral",
+      "title": "Left knee, lateral meniscus, different surgeon amounts",
+      "tags": [
+        "extraction",
+        "coding"
+      ],
+      "note": "",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 9,
+          "total": 9
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "30000.00 vs 30000"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 280000), ('29881', 70000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.252A', 'S83.512A'] vs ['S83.252A', 'S83.512A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['PT', 'SX'] vs ['PT', 'SX']"
+          }
+        ],
+        "math": [
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "30000.00 vs 30000.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "4500.00 vs 4500.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "4000.00 vs 4000.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "21500.00 vs 21500.00"
+          },
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "350000.00 vs 350000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "280000.00 vs 280000.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "35000.00 vs 35000.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "35000.00 vs 35000.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "56500.00 vs 56500.00"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_3_retro_auth_pt_visits.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "grayscale_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [],
+      "oop": "56500.00",
+      "expected_oop": "56500.00",
+      "passed": true,
+      "seconds": 10.7
+    },
+    {
+      "id": "acl_only",
+      "title": "ACL reconstruction only (no meniscus tear)",
+      "tags": [
+        "extraction",
+        "coding"
+      ],
+      "note": "",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 9,
+          "total": 9
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "30000.00 vs 30000"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 350000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.511A'] vs ['S83.511A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['PT', 'SX'] vs ['PT', 'SX']"
+          }
+        ],
+        "math": [
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "30000.00 vs 30000.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "4500.00 vs 4500.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "4000.00 vs 4000.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "21500.00 vs 21500.00"
+          },
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "350000.00 vs 350000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "280000.00 vs 280000.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "35000.00 vs 35000.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "35000.00 vs 35000.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "56500.00 vs 56500.00"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_3_retro_auth_pt_visits.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "grayscale_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [],
+      "oop": "56500.00",
+      "expected_oop": "56500.00",
+      "passed": true,
+      "seconds": 10.4
+    },
+    {
+      "id": "cob_traditional",
+      "title": "Both secondaries pay the full balance (traditional COB)",
+      "tags": [
+        "cob_clause"
+      ],
+      "note": "",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 10,
+          "total": 10
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "30000.00 vs 30000"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 350000), ('29881', 100000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.241A', 'S83.511A'] vs ['S83.241A', 'S83.511A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['PT', 'SX'] vs ['PT', 'SX']"
+          }
+        ],
+        "math": [
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "30000.00 vs 30000.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "4500.00 vs 4500.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "25500.00 vs 25500.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "0.00 vs 0.00"
+          },
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "450000.00 vs 450000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "376000.00 vs 376000.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "74000.00 vs 74000.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "0.00 vs 0.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "0.00 vs 0.00"
+          },
+          {
+            "name": "hand_golden_oop",
+            "ok": true,
+            "detail": "0.00 vs hand 0"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_3_retro_auth_pt_visits.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "grayscale_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [],
+      "oop": "0.00",
+      "expected_oop": "0.00",
+      "passed": true,
+      "seconds": 10.5
+    },
+    {
+      "id": "cob_non_duplication",
+      "title": "Both secondaries use non-duplication COB",
+      "tags": [
+        "cob_clause"
+      ],
+      "note": "",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 9,
+          "total": 9
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "30000.00 vs 30000"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 350000), ('29881', 100000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.241A', 'S83.511A'] vs ['S83.241A', 'S83.511A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['SX', 'PT'] vs ['SX', 'PT']"
+          }
+        ],
+        "math": [
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "450000.00 vs 450000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "350000.00 vs 350000.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "32500.00 vs 32500.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "67500.00 vs 67500.00"
+          },
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "30000.00 vs 30000.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "27000.00 vs 27000.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "3000.00 vs 3000.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "0.00 vs 0.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "67500.00 vs 67500.00"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_3_retro_auth_pt_visits.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "grayscale_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [],
+      "oop": "67500.00",
+      "expected_oop": "67500.00",
+      "passed": true,
+      "seconds": 11.3
+    },
+    {
+      "id": "high_deductible_low_cap",
+      "title": "High deductibles, low out-of-pocket maximums",
+      "tags": [
+        "accumulators"
+      ],
+      "note": "",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 9,
+          "total": 9
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "30000.00 vs 30000"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 350000), ('29881', 100000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.241A', 'S83.511A'] vs ['S83.241A', 'S83.511A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['PT', 'SX'] vs ['PT', 'SX']"
+          }
+        ],
+        "math": [
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "30000.00 vs 30000.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "0.00 vs 0.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "0.00 vs 0.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "30000.00 vs 30000.00"
+          },
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "450000.00 vs 450000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "440000.00 vs 440000.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "0.00 vs 0.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "10000.00 vs 10000.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "40000.00 vs 40000.00"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_3_retro_auth_pt_visits.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "grayscale_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [],
+      "oop": "40000.00",
+      "expected_oop": "40000.00",
+      "passed": true,
+      "seconds": 10.8
+    },
+    {
+      "id": "sum_insured_exhausted",
+      "title": "Plan B sum insured only 2,00,000; Plan A pays 'standard' as secondary",
+      "tags": [
+        "limits"
+      ],
+      "note": "",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 9,
+          "total": 9
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "30000.00 vs 30000"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 350000), ('29881', 100000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.241A', 'S83.511A'] vs ['S83.241A', 'S83.511A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['SX', 'PT'] vs ['SX', 'PT']"
+          }
+        ],
+        "math": [
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "450000.00 vs 450000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "200000.00 vs 200000.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "250000.00 vs 250000.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "0.00 vs 0.00"
+          },
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "30000.00 vs 30000.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "27000.00 vs 27000.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "0.00 vs 0.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "3000.00 vs 3000.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "3000.00 vs 3000.00"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_3_retro_auth_pt_visits.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "grayscale_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [],
+      "oop": "3000.00",
+      "expected_oop": "3000.00",
+      "passed": true,
+      "seconds": 11.3
+    },
+    {
+      "id": "low_coinsurance",
+      "title": "Plans pay only 70% / 60% after deductible",
+      "tags": [
+        "coinsurance"
+      ],
+      "note": "",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 9,
+          "total": 9
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "30000.00 vs 30000"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 350000), ('29881', 100000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.241A', 'S83.511A'] vs ['S83.241A', 'S83.511A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['PT', 'SX'] vs ['PT', 'SX']"
+          }
+        ],
+        "math": [
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "30000.00 vs 30000.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "3500.00 vs 3500.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "3000.00 vs 3000.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "23500.00 vs 23500.00"
+          },
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "450000.00 vs 450000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "377000.00 vs 377000.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "0.00 vs 0.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "73000.00 vs 73000.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "96500.00 vs 96500.00"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_3_retro_auth_pt_visits.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "grayscale_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [],
+      "oop": "96500.00",
+      "expected_oop": "96500.00",
+      "passed": true,
+      "seconds": 11.4
+    },
+    {
+      "id": "noisy_scans",
+      "title": "Low-resolution, skewed, blurry scans (real OCR only)",
+      "tags": [
+        "extraction",
+        "robustness"
+      ],
+      "note": "",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 9,
+          "total": 9
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "30000.00 vs 30000"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 350000), ('29881', 100000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.241A', 'S83.511A'] vs ['S83.241A', 'S83.511A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['PT', 'SX'] vs ['PT', 'SX']"
+          }
+        ],
+        "math": [
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "30000.00 vs 30000.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "4500.00 vs 4500.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "4000.00 vs 4000.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "21500.00 vs 21500.00"
+          },
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "450000.00 vs 450000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "376000.00 vs 376000.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "29000.00 vs 29000.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "45000.00 vs 45000.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "66500.00 vs 66500.00"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_3_retro_auth_pt_visits.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "upscale2x_autocontrast_psm4",
+          "sharpen_binarize_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [],
+      "oop": "66500.00",
+      "expected_oop": "66500.00",
+      "passed": true,
+      "seconds": 11.6
+    },
+    {
+      "id": "insurer_api_outage",
+      "title": "Persistent insurer API outage -> degraded mode",
+      "tags": [
+        "resilience"
+      ],
+      "note": "Degraded mode uses the cached snapshot, so the numbers equal the baseline but must be flagged as unverified.",
+      "categories": {
+        "extraction": {
+          "passed": 16,
+          "total": 16
+        },
+        "cob": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 10,
+          "total": 10
+        },
+        "auth": {
+          "passed": 1,
+          "total": 1
+        },
+        "outputs": {
+          "passed": 10,
+          "total": 10
+        },
+        "resilience": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "checks": {
+        "extraction": [
+          {
+            "name": "invoice.total",
+            "ok": true,
+            "detail": "30000.00 vs 30000"
+          },
+          {
+            "name": "invoice.lines",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.visit_qty",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.rate",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invoice.service_dates",
+            "ok": true,
+            "detail": "12 vs 12"
+          },
+          {
+            "name": "invoice.patient",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.lines",
+            "ok": true,
+            "detail": "[('29888', 350000), ('29881', 100000)]"
+          },
+          {
+            "name": "estimate.total",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "estimate.dos",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.laterality",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.acl",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "mri.meniscus",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "coding.pt_cpt",
+            "ok": true,
+            "detail": "{'97161', '97110'}"
+          },
+          {
+            "name": "coding.icd10",
+            "ok": true,
+            "detail": "['S83.241A', 'S83.511A'] vs ['S83.241A', 'S83.511A']"
+          },
+          {
+            "name": "coding.necessity",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "cob": [
+          {
+            "name": "role.SX.primary",
+            "ok": true,
+            "detail": "B vs B"
+          },
+          {
+            "name": "role.PT.primary",
+            "ok": true,
+            "detail": "A vs A"
+          },
+          {
+            "name": "processing_order",
+            "ok": true,
+            "detail": "['PT', 'SX'] vs ['PT', 'SX']"
+          }
+        ],
+        "math": [
+          {
+            "name": "PT.billed",
+            "ok": true,
+            "detail": "30000.00 vs 30000.00"
+          },
+          {
+            "name": "PT.primary_paid",
+            "ok": true,
+            "detail": "4500.00 vs 4500.00"
+          },
+          {
+            "name": "PT.secondary_paid",
+            "ok": true,
+            "detail": "4000.00 vs 4000.00"
+          },
+          {
+            "name": "PT.oop",
+            "ok": true,
+            "detail": "21500.00 vs 21500.00"
+          },
+          {
+            "name": "SX.billed",
+            "ok": true,
+            "detail": "450000.00 vs 450000.00"
+          },
+          {
+            "name": "SX.primary_paid",
+            "ok": true,
+            "detail": "376000.00 vs 376000.00"
+          },
+          {
+            "name": "SX.secondary_paid",
+            "ok": true,
+            "detail": "29000.00 vs 29000.00"
+          },
+          {
+            "name": "SX.oop",
+            "ok": true,
+            "detail": "45000.00 vs 45000.00"
+          },
+          {
+            "name": "total_oop",
+            "ok": true,
+            "detail": "66500.00 vs 66500.00"
+          },
+          {
+            "name": "hand_golden_oop",
+            "ok": true,
+            "detail": "66500.00 vs hand 66500"
+          }
+        ],
+        "auth": [
+          {
+            "name": "alert_set",
+            "ok": true,
+            "detail": "missing [] extra []"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "file.cost_flow.png",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow.svg",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.cost_flow_interactive.html",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.report.md",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.financial_breakdown.json",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.patient_briefing_script.txt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_1_preauth_primary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_2_preauth_secondary_insurer_surgery.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "file.letter_3_retro_auth_pt_visits.pdf",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "audit_passed",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "resilience": [
+          {
+            "name": "degraded_flag",
+            "ok": true,
+            "detail": "['A', 'B']"
+          },
+          {
+            "name": "degraded_replan_logged",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "ocr": {
+        "invoice": [
+          "grayscale_psm6"
+        ],
+        "estimate": [
+          "upscale2x_autocontrast_psm4"
+        ]
+      },
+      "used_fallback_transcript": false,
+      "flags": [
+        "degraded_plan_data"
+      ],
+      "oop": "66500.00",
+      "expected_oop": "66500.00",
+      "passed": true,
+      "seconds": 10.5
+    },
+    {
+      "id": "spouse_own_plan_first",
+      "title": "Spouse: own-employer plan is primary",
+      "tags": [
+        "cob_order"
+      ],
+      "categories": {
+        "cob": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "checks": {
+        "cob": [
+          {
+            "name": "primary_and_rule",
+            "ok": true,
+            "detail": "B via '1. Own-employer plan (policyholder) is p' (wanted B, rule 1.)"
+          }
+        ]
+      },
+      "passed": true,
+      "seconds": 0.0,
+      "note": ""
+    },
+    {
+      "id": "both_policyholder_longer_coverage",
+      "title": "Employed on both plans: longer coverage is primary",
+      "tags": [
+        "cob_order"
+      ],
+      "categories": {
+        "cob": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "checks": {
+        "cob": [
+          {
+            "name": "primary_and_rule",
+            "ok": true,
+            "detail": "B via '3. Longer-standing coverage is primary' (wanted B, rule 3.)"
+          }
+        ]
+      },
+      "passed": true,
+      "seconds": 0.0,
+      "note": ""
+    },
+    {
+      "id": "child_birthday_rule",
+      "title": "Child on both parents' plans: earlier birthday (month/day) is primary",
+      "tags": [
+        "cob_order"
+      ],
+      "categories": {
+        "cob": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "checks": {
+        "cob": [
+          {
+            "name": "primary_and_rule",
+            "ok": true,
+            "detail": "B via '2. Birthday rule (dependent children of ' (wanted B, rule 2.)"
+          }
+        ]
+      },
+      "passed": true,
+      "seconds": 0.0,
+      "note": ""
+    },
+    {
+      "id": "child_same_birthday_falls_to_coverage",
+      "title": "Child, parents share a birthday: longer coverage decides",
+      "tags": [
+        "cob_order"
+      ],
+      "categories": {
+        "cob": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "checks": {
+        "cob": [
+          {
+            "name": "primary_and_rule",
+            "ok": true,
+            "detail": "A via '3. Longer-standing coverage is primary' (wanted A, rule 3.)"
+          }
+        ]
+      },
+      "passed": true,
+      "seconds": 0.0,
+      "note": ""
+    },
+    {
+      "id": "child_missing_dob_falls_to_coverage",
+      "title": "Child, birthdays unknown: falls through to longer coverage",
+      "tags": [
+        "cob_order"
+      ],
+      "categories": {
+        "cob": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "checks": {
+        "cob": [
+          {
+            "name": "primary_and_rule",
+            "ok": true,
+            "detail": "A via '3. Longer-standing coverage is primary' (wanted A, rule 3.)"
+          }
+        ]
+      },
+      "passed": true,
+      "seconds": 0.0,
+      "note": ""
+    }
+  ]
+}

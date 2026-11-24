@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-24T02:05:55.240940</dc:date>
+    <dc:date>2026-11-24T06:35:59.113945</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -35,7 +35,7 @@ C 370.424615 71.713383 370.424615 71.713383 574.738462 71.713383
 L 574.738462 90.443538 
 C 370.424615 90.443538 370.424615 90.443538 166.110769 90.443538 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #0d9488; opacity: 0.55"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #0d9488; opacity: 0.55"/>
    </g>
    <g id="patch_3">
     <path d="M 166.110769 90.443538 
@@ -43,7 +43,7 @@ C 370.424615 90.443538 370.424615 108.85076 574.738462 108.85076
 L 574.738462 351.696914 
 C 370.424615 351.696914 370.424615 333.289692 166.110769 333.289692 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #2563eb; opacity: 0.55"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #2563eb; opacity: 0.55"/>
    </g>
    <g id="patch_4">
     <path d="M 166.110769 333.289692 
@@ -51,7 +51,7 @@ C 370.424615 333.289692 370.424615 369.781202 574.738462 369.781202
 L 574.738462 398.845236 
 C 370.424615 398.845236 370.424615 362.353727 166.110769 362.353727 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #f97316; opacity: 0.55"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #f97316; opacity: 0.55"/>
    </g>
    <g id="patch_5">
     <path d="M 166.110769 374.754381 
@@ -59,7 +59,7 @@ C 370.424615 374.754381 370.424615 90.443538 574.738462 90.443538
 L 574.738462 93.349942 
 C 370.424615 93.349942 370.424615 377.660785 166.110769 377.660785 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #2563eb; opacity: 0.55"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #2563eb; opacity: 0.55"/>
    </g>
    <g id="patch_6">
     <path d="M 166.110769 377.660785 
@@ -67,7 +67,7 @@ C 370.424615 377.660785 370.424615 351.696914 574.738462 351.696914
 L 574.738462 354.280384 
 C 370.424615 354.280384 370.424615 380.244255 166.110769 380.244255 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #0d9488; opacity: 0.55"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #0d9488; opacity: 0.55"/>
    </g>
    <g id="patch_7">
     <path d="M 166.110769 380.244255 
@@ -75,7 +75,7 @@ C 370.424615 380.244255 370.424615 398.845236 574.738462 398.845236
 L 574.738462 412.731386 
 C 370.424615 412.731386 370.424615 394.130404 166.110769 394.130404 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #f97316; opacity: 0.55"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #f97316; opacity: 0.55"/>
    </g>
    <g id="patch_8">
     <path d="M 73.969231 426.372106 
@@ -83,7 +83,7 @@ L 87.323077 426.372106
 L 87.323077 416.699596 
 L 73.969231 416.699596 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #2563eb; opacity: 0.75"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #2563eb; opacity: 0.75"/>
    </g>
    <g id="patch_9">
     <path d="M 73.969231 440.880872 
@@ -91,7 +91,7 @@ L 87.323077 440.880872
 L 87.323077 431.208362 
 L 73.969231 431.208362 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #0d9488; opacity: 0.75"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #0d9488; opacity: 0.75"/>
    </g>
    <g id="patch_10">
     <path d="M 73.969231 455.389638 
@@ -99,7 +99,7 @@ L 87.323077 455.389638
 L 87.323077 445.717128 
 L 73.969231 445.717128 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #f97316; opacity: 0.75"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #f97316; opacity: 0.75"/>
    </g>
    <g id="patch_11">
     <path d="M 154.092308 362.353727 
@@ -107,7 +107,7 @@ L 166.110769 362.353727
 L 166.110769 71.713383 
 L 154.092308 71.713383 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #0f172a"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #0f172a"/>
    </g>
    <g id="text_1">
     <!-- Aarav - ACL surgery -->
@@ -497,7 +497,7 @@ L 166.110769 394.130404
 L 166.110769 374.754381 
 L 154.092308 374.754381 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #0f172a"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #0f172a"/>
    </g>
    <g id="text_2">
     <!-- Priya - physiotherapy -->
@@ -664,7 +664,7 @@ L 586.756923 93.349942
 L 586.756923 71.713383 
 L 574.738462 71.713383 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #0f172a"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #0f172a"/>
    </g>
    <g id="text_3">
     <!-- Insurer1  ₹33,500 -->
@@ -1287,7 +1287,7 @@ L 586.756923 354.280384
 L 586.756923 108.85076 
 L 574.738462 108.85076 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #0f172a"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #0f172a"/>
    </g>
    <g id="text_4">
     <!-- Insurer2  ₹3,80,000 -->
@@ -1455,7 +1455,7 @@ L 586.756923 412.731386
 L 586.756923 369.781202 
 L 574.738462 369.781202 
 z
-" clip-path="url(#p0156f7f634)" style="fill: #f97316"/>
+" clip-path="url(#p97a9b6298a)" style="fill: #f97316"/>
    </g>
    <g id="text_5">
     <!-- You pay (out-of-pocket)  ₹66,500 -->
@@ -2140,7 +2140,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p0156f7f634">
+  <clipPath id="p97a9b6298a">
    <rect x="7.2" y="16.902489" width="781.2" height="454.608"/>
   </clipPath>
  </defs>
